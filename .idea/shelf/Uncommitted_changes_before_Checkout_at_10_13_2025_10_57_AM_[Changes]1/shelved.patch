@@ -1,0 +1,445 @@
+Index: README.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+># Gruppe13\r\n\r\nHei! Velkommen til vårt kollektiv prosjekt!\r\nHer skal vi lage en ny kollektiv app som skal gi vy og ruter a run for its money! 
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/README.md b/README.md
+--- a/README.md	
++++ b/README.md	
+@@ -1,4 +1,1 @@
+-# Gruppe13
+-
+-Hei! Velkommen til vårt kollektiv prosjekt!
+-Her skal vi lage en ny kollektiv app som skal gi vy og ruter a run for its money! 
+\ No newline at end of file
++# Gruppe13
+\ No newline at end of file
+Index: .idea/jarRepositories.xml
+===================================================================
+diff --git a/.idea/jarRepositories.xml b/.idea/jarRepositories.xml
+deleted file mode 100644
+--- a/.idea/jarRepositories.xml	
++++ /dev/null	
+@@ -1,20 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="RemoteRepositoriesConfiguration">
+-    <remote-repository>
+-      <option name="id" value="central" />
+-      <option name="name" value="Central Repository" />
+-      <option name="url" value="https://repo.maven.apache.org/maven2" />
+-    </remote-repository>
+-    <remote-repository>
+-      <option name="id" value="central" />
+-      <option name="name" value="Maven Central repository" />
+-      <option name="url" value="https://repo1.maven.org/maven2" />
+-    </remote-repository>
+-    <remote-repository>
+-      <option name="id" value="jboss.community" />
+-      <option name="name" value="JBoss Community repository" />
+-      <option name="url" value="https://repository.jboss.org/nexus/content/repositories/public/" />
+-    </remote-repository>
+-  </component>
+-</project>
+\ No newline at end of file
+Index: .idea/workspace.xml
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+deleted file mode 100644
+--- a/.idea/workspace.xml	
++++ /dev/null	
+@@ -1,74 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="AutoImportSettings">
+-    <option name="autoReloadType" value="SELECTIVE" />
+-  </component>
+-  <component name="ChangeListManager">
+-    <list default="true" id="85bd6f1d-3743-4cd1-8534-f5df79665fc0" name="Changes" comment="" />
+-    <option name="SHOW_DIALOG" value="false" />
+-    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+-    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+-    <option name="LAST_RESOLUTION" value="IGNORE" />
+-  </component>
+-  <component name="Git.Settings">
+-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+-  </component>
+-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+-  "lastFilter": {
+-    "state": "OPEN",
+-    "assignee": "malwaremaverick"
+-  }
+-}]]></component>
+-  <component name="GithubPullRequestsUISettings"><![CDATA[{
+-  "selectedUrlAndAccountId": {
+-    "url": "https://github.com/malwaremaverick/Gruppe13.git",
+-    "accountId": "76f97a54-3db5-489b-9fb6-cfbdfe1b88bf"
+-  }
+-}]]></component>
+-  <component name="ProjectColorInfo">{
+-  &quot;associatedIndex&quot;: 4
+-}</component>
+-  <component name="ProjectId" id="32uZzwKGYBhOjB2b4Eyveo3NFii" />
+-  <component name="ProjectViewState">
+-    <option name="hideEmptyMiddlePackages" value="true" />
+-    <option name="showLibraryContents" value="true" />
+-  </component>
+-  <component name="PropertiesComponent">{
+-  &quot;keyToString&quot;: {
+-    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+-    &quot;onboarding.tips.debug.path&quot;: &quot;/Users/piotrhusak/Documents/GitHub/Gruppe13/untitled/src/Main.java&quot;,
+-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;
+-  }
+-}</component>
+-  <component name="RunManager">
+-    <configuration default="true" type="JetRunConfigurationType">
+-      <module name="Gruppe13" />
+-      <method v="2">
+-        <option name="Make" enabled="true" />
+-      </method>
+-    </configuration>
+-    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+-      <module name="Gruppe13" />
+-      <option name="filePath" />
+-      <method v="2" />
+-    </configuration>
+-  </component>
+-  <component name="TaskManager">
+-    <task active="true" id="Default" summary="Default task">
+-      <changelist id="85bd6f1d-3743-4cd1-8534-f5df79665fc0" name="Changes" comment="" />
+-      <created>1758272683950</created>
+-      <option name="number" value="Default" />
+-      <option name="presentableId" value="Default" />
+-      <updated>1758272683950</updated>
+-    </task>
+-    <servers />
+-  </component>
+-</project>
+\ No newline at end of file
+Index: .idea/compiler.xml
+===================================================================
+diff --git a/.idea/compiler.xml b/.idea/compiler.xml
+deleted file mode 100644
+--- a/.idea/compiler.xml	
++++ /dev/null	
+@@ -1,14 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="CompilerConfiguration">
+-    <annotationProcessing>
+-      <profile name="Maven default annotation processors profile" enabled="true">
+-        <sourceOutputDir name="target/generated-sources/annotations" />
+-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+-        <outputRelativeToContentRoot value="true" />
+-        <module name="gruppe13" />
+-        <module name="untitled" />
+-      </profile>
+-    </annotationProcessing>
+-  </component>
+-</project>
+\ No newline at end of file
+Index: src/test/java/InformationCheckerTests.java
+===================================================================
+diff --git a/src/test/java/InformationCheckerTests.java b/src/test/java/InformationCheckerTests.java
+deleted file mode 100644
+--- a/src/test/java/InformationCheckerTests.java	
++++ /dev/null	
+@@ -1,15 +0,0 @@
+-import org.junit.jupiter.api.Assertions;
+-import org.junit.jupiter.api.Test;
+-
+-public class InformationCheckerTests {
+- @Test
+-    public void controlAge_ageWithinAcceptableRangeIsHandledCorrectly() {
+-    int result = InformationChecker.controlAge(30);
+-    int lowerBoundResult = InformationChecker.controlAge(0);
+-    int upperBoundResult = InformationChecker.controlAge(120);
+-
+-    Assertions.assertEquals(30, result);
+-    Assertions.assertEquals(0, lowerBoundResult);
+-    Assertions.assertEquals(120, upperBoundResult);
+- }
+-}
+Index: .idea/encodings.xml
+===================================================================
+diff --git a/.idea/encodings.xml b/.idea/encodings.xml
+deleted file mode 100644
+--- a/.idea/encodings.xml	
++++ /dev/null	
+@@ -1,7 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="Encoding">
+-    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+-    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+-  </component>
+-</project>
+\ No newline at end of file
+Index: pom.xml
+===================================================================
+diff --git a/pom.xml b/pom.xml
+deleted file mode 100644
+--- a/pom.xml	
++++ /dev/null	
+@@ -1,38 +0,0 @@
+-<project xmlns="http://maven.apache.org/POM/4.0.0"
+-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+-                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+-    <modelVersion>4.0.0</modelVersion>
+-    <groupId>no.hiof.gruppe13</groupId>
+-    <artifactId>gruppe13</artifactId>
+-    <version>1.0-SNAPSHOT</version>
+-
+-    <properties>
+-        <maven.compiler.source>17</maven.compiler.source>
+-        <maven.compiler.target>17</maven.compiler.target>
+-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+-        <junit.jupiter.version>5.10.2</junit.jupiter.version>
+-    </properties>
+-
+-    <dependencies>
+-        <dependency>
+-            <groupId>org.junit.jupiter</groupId>
+-            <artifactId>junit-jupiter</artifactId>
+-            <version>${junit.jupiter.version}</version>
+-            <scope>test</scope>
+-        </dependency>
+-    </dependencies>
+-
+-    <build>
+-        <plugins>
+-            <plugin>
+-                <groupId>org.apache.maven.plugins</groupId>
+-                <artifactId>maven-surefire-plugin</artifactId>
+-                <version>3.2.5</version>
+-                <configuration>
+-                    <useModulePath>false</useModulePath>
+-                </configuration>
+-            </plugin>
+-        </plugins>
+-    </build>
+-</project>
+\ No newline at end of file
+Index: src/main/java/InformationChecker.java
+===================================================================
+diff --git a/src/main/java/InformationChecker.java b/src/main/java/InformationChecker.java
+deleted file mode 100644
+--- a/src/main/java/InformationChecker.java	
++++ /dev/null	
+@@ -1,11 +0,0 @@
+-public class InformationChecker {
+-    public static int controlAge(int age)
+-    {
+-        if (age > 120) {
+-            return 120;
+-        } else if (age < 0) {
+-            return 0;
+-        }
+-        return age;
+-    }
+-}
+Index: src/Main.java
+===================================================================
+diff --git a/src/Main.java b/src/Main.java
+new file mode 100644
+--- /dev/null	
++++ b/src/Main.java	
+@@ -0,0 +1,34 @@
++import java.util.*;
++
++public class Main {
++    public static void main(String[] args) {
++        Stop stop1 = new Stop("1", "Oslo Bussterminal");
++        Stop stop2 = new Stop("2", "Jernbanetorget");
++
++        List<Stop> stops = Arrays.asList(stop1, stop2);
++
++        Map<String, List<Departure>> departures = new HashMap<>();
++        departures.put("1", Arrays.asList(
++                new Departure("31", "Snarøya", "12:10"),
++                new Departure("37", "Nydalen", "12:15")
++        ));
++        departures.put("2", Arrays.asList(
++                new Departure("5", "Vestli", "12:05"),
++                new Departure("18", "Majorstuen", "12:12")
++        ));
++
++        StopService service = new StopService(stops, departures);
++
++        Stop found = service.findStopByName("Oslo Bussterminal");
++        if (found != null) {
++            System.out.println(found.getName() + ":");
++            for (Departure d : service.getDeparturesForStop(found.getId())) {
++                System.out.println(d);
++            }
++        } else {
++            System.out.println("Fant ikke stoppet.");
++        }
++    }
++}
++
++//tester funksjonen til klassene
+\ No newline at end of file
+Index: .idea/modules.xml
+===================================================================
+diff --git a/.idea/modules.xml b/.idea/modules.xml
+new file mode 100644
+--- /dev/null	
++++ b/.idea/modules.xml	
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="ProjectModuleManager">
++    <modules>
++      <module fileurl="file://$PROJECT_DIR$/.idea/Gruppe13.iml" filepath="$PROJECT_DIR$/.idea/Gruppe13.iml" />
++    </modules>
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/.gitignore
+===================================================================
+diff --git a/.idea/.gitignore b/.idea/.gitignore
+new file mode 100644
+--- /dev/null	
++++ b/.idea/.gitignore	
+@@ -0,0 +1,8 @@
++# Default ignored files
++/shelf/
++/workspace.xml
++# Editor-based HTTP Client requests
++/httpRequests/
++# Datasource local storage ignored files
++/dataSources/
++/dataSources.local.xml
+Index: src/service/StopService.java
+===================================================================
+diff --git a/src/service/StopService.java b/src/service/StopService.java
+new file mode 100644
+--- /dev/null	
++++ b/src/service/StopService.java	
+@@ -0,0 +1,24 @@
++import java.util.*;
++
++public class StopService {
++    private List<Stop> stops;
++    private Map<String, List<Departure>> departuresByStop;
++
++    public StopService(List<Stop> stops, Map<String, List<Departure>> departuresByStop) {
++        this.stops = stops;
++        this.departuresByStop = departuresByStop;
++    }
++
++    public Stop findStopByName(String name) {
++        for (Stop stop : stops) {
++            if (stop.getName().equalsIgnoreCase(name)) {
++                return stop;
++            }
++        }
++        return null;
++    }
++
++    public List<Departure> getDeparturesForStop(String stopId) {
++        return departuresByStop.getOrDefault(stopId, new ArrayList<>());
++    }
++}
+\ No newline at end of file
+Index: src/model/Stop.java
+===================================================================
+diff --git a/src/model/Stop.java b/src/model/Stop.java
+new file mode 100644
+--- /dev/null	
++++ b/src/model/Stop.java	
+@@ -0,0 +1,14 @@
++public class Stop {
++    private String id;
++    private String name;
++
++    public Stop(String id, String name) {
++        this.id = id;
++        this.name = name;
++    }
++
++    public String getId() { return id; }
++    public void setId(String id) { this.id = id; }
++    public String getName() { return name; }
++    public void setName(String name) { this.name = name; }
++}
+\ No newline at end of file
+Index: .gitignore
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+># Compiled class file\r\n*.class\r\n\r\n# Log file\r\n*.log\r\n*.DS_Store\r\n\r\n# BlueJ files\r\n*.ctxt\r\n\r\n# Mobile Tools for Java (J2ME)\r\n.mtj.tmp/\r\n\r\n# Package Files #\r\n*.jar\r\n*.war\r\n*.nar\r\n*.ear\r\n*.zip\r\n*.tar.gz\r\n*.rar\r\n\r\n# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml\r\nhs_err_pid*\r\nreplay_pid*\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.gitignore b/.gitignore
+--- a/.gitignore	
++++ b/.gitignore	
+@@ -3,7 +3,6 @@
+ 
+ # Log file
+ *.log
+-*.DS_Store
+ 
+ # BlueJ files
+ *.ctxt
+Index: .idea/Gruppe13.iml
+===================================================================
+diff --git a/.idea/Gruppe13.iml b/.idea/Gruppe13.iml
+new file mode 100644
+--- /dev/null	
++++ b/.idea/Gruppe13.iml	
+@@ -0,0 +1,9 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<module type="JAVA_MODULE" version="4">
++  <component name="NewModuleRootManager" inherit-compiler-output="true">
++    <exclude-output />
++    <content url="file://$MODULE_DIR$" />
++    <orderEntry type="inheritedJdk" />
++    <orderEntry type="sourceFolder" forTests="false" />
++  </component>
++</module>
+\ No newline at end of file
+Index: src/model/Departure.java
+===================================================================
+diff --git a/src/model/Departure.java b/src/model/Departure.java
+new file mode 100644
+--- /dev/null	
++++ b/src/model/Departure.java	
+@@ -0,0 +1,24 @@
++public class Departure {
++    private String line;
++    private String destination;
++    private String time;
++
++    public Departure(String line, String destination, String time) {
++        this.line = line;
++        this.destination = destination;
++        this.time = time;
++    }
++
++    public String getLine() { return line; }
++    public void setLine(String line) { this.line = line; }
++
++    public String getDestination() { return destination; }
++    public void setDestination(String destination) { this.destination = destination; }
++
++    public String getTime() { return time; }
++    public void setTime(String time) { this.time = time; }
++
++    public String toString() {
++        return line + " til " + destination + " kl. " + time;
++    }
++}
+\ No newline at end of file
