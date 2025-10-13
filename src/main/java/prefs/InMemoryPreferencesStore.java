@@ -1,7 +1,7 @@
-package no.gruppe13.kollektiv.prefs;
+package prefs;
 
-import no.gruppe13.kollektiv.filter.FilterSettings;
-import no.gruppe13.kollektiv.shared.Mode;
+import filter.FilterSettings;
+import shared.Mode;
 
 import java.util.EnumSet;
 

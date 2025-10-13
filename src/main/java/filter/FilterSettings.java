@@ -1,6 +1,6 @@
-package no.gruppe13.kollektiv.filter;
+package filter;
 
-import no.gruppe13.kollektiv.shared.Mode;
+import shared.Mode;
 import java.util.EnumSet;
 
 // Hvilke transporttyper er tillatt når vi viser lister?

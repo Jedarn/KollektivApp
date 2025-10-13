@@ -1,4 +1,4 @@
-package no.gruppe13.kollektiv.shared;
+package shared;
 
 // Typer transport vi støtter 
 

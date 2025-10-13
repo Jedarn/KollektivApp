@@ -1,9 +1,9 @@
-package no.gruppe13.kollektiv.filter;
+package filter;
 
-import no.gruppe13.kollektiv.domain.Departure;
-import no.gruppe13.kollektiv.domain.Journey;
-import no.gruppe13.kollektiv.domain.Leg;
-import no.gruppe13.kollektiv.shared.Mode;
+import domain.Departure;
+import domain.Journey;
+import domain.Leg;
+import shared.Mode;
 
 import java.util.ArrayList;
 import java.util.EnumSet;

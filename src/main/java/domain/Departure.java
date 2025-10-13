@@ -1,7 +1,8 @@
-package no.gruppe13.kollektiv.domain;
+package domain;
 
 
-import no.gruppe13.kollektiv.shared.Mode;
+
+import shared.Mode;
 import java.time.LocalDateTime;
 
 // Enkelt objekt som beskriver en avgang.

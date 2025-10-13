@@ -2,12 +2,12 @@
 
 // etter at man har hentet alle avganger:
 
-package no.gruppe13.kollektiv.service;
+package service;
 
 import java.util.List;
-import no.gruppe13.kollektiv.domain.Departure;
-import no.gruppe13.kollektiv.filter.FilterService;
-import no.gruppe13.kollektiv.filter.FilterSettings;
+import domain.Departure;
+import filter.FilterService;
+import filter.FilterSettings;
 
 public class DeparturesService {
     public List<Departure> getFilteredDepartures(List<Departure> all, FilterSettings fs) {
