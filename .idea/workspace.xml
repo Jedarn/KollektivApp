@@ -4,11 +4,26 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0b15768c-f270-4972-887f-a4646eba5fae" name="Changes" comment="" />
+    <list default="true" id="0b15768c-f270-4972-887f-a4646eba5fae" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/Alert.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/AlertCategory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/AlertSeverity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/PaymentMethod.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/Provider.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/ProviderType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <favorite-branches>
@@ -37,14 +52,12 @@
     &quot;assignee&quot;: &quot;Jedarn&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">
-    <option name="selectedUrlAndAccountId">
-      <UrlAndAccount>
-        <option name="accountId" value="c4723dec-9def-4dc0-bad8-487b0bd0862c" />
-        <option name="url" value="https://github.com/malwaremaverick/Gruppe13.git" />
-      </UrlAndAccount>
-    </option>
-  </component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/malwaremaverick/Gruppe13.git",
+    "accountId": "76f97a54-3db5-489b-9fb6-cfbdfe1b88bf"
+  }
+}]]></component>
   <component name="KubernetesApiProvider">{
   &quot;isMigrated&quot;: true
 }</component>
@@ -55,6 +68,9 @@
   &quot;associatedIndex&quot;: 1
 }</component>
   <component name="ProjectId" id="340NwtK8sGKGzPOcFrW49cl45LO" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -64,7 +80,7 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "develop",
+    "git-widget-placeholder": "#4 on develop",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
