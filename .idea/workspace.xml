@@ -5,11 +5,53 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0b15768c-f270-4972-887f-a4646eba5fae" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/domain/Alert.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/domain/AlertCategory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/domain/AlertSeverity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/domain/Departure.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/domain/Journey.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/domain/Leg.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/domain/Main.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/domain/PaymentMethod.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/domain/Provider.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/domain/ProviderType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/domain/Ticket.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/domain/AlertTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/domain/FilterServiceTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/domain/PaymentMethodTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/domain/ProviderTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Maven__org_apiguardian_apiguardian_api_1_1_2.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Maven__org_junit_jupiter_junit_jupiter_5_10_2.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Maven__org_junit_jupiter_junit_jupiter_api_5_10_2.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Maven__org_junit_jupiter_junit_jupiter_engine_5_10_2.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Maven__org_junit_jupiter_junit_jupiter_params_5_10_2.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Maven__org_junit_platform_junit_platform_commons_1_10_2.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Maven__org_junit_platform_junit_platform_engine_1_10_2.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Maven__org_opentest4j_opentest4j_1_3_0.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/Alert.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/Alert.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/PaymentMethod.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/PaymentMethod.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/Provider.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/Provider.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/ProviderType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/ProviderType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gruppe13.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/Alert.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/AlertCategory.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/AlertSeverity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/Departure.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/Journey.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/Leg.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/PaymentMethod.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/Provider.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/ProviderType.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/domain/Ticket.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/filter/FilterService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/filter/FilterSettings.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/prefs/InMemoryPreferencesStore.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/prefs/PreferencesStore.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/service/DeparturesService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/service/JourneyService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/shared/Mode.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/no/gruppe13/kollektiv/shared/ModeMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/no/gruppe13/kollektiv/filter/FilterServiceTest.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,6 +104,9 @@
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="ProjectErrors" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 1
 }</component>
@@ -75,22 +120,30 @@
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
+    &quot;JUnit.AlertTest.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;#4 on develop&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/piotrhusak/Documents/GitHub/Gruppe13&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
+    </key>
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
