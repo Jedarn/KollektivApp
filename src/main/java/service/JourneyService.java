@@ -41,8 +41,7 @@ public class JourneyService {
             );
 
 
-            Journey journey = new Journey(legs, departure, fromStop, toStop, 25, 35.0f);
-            journeys.add(journey);
+            
 
         
         return journeys;

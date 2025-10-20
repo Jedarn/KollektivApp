@@ -5,7 +5,7 @@ import java.util.List;
 public class Journey {
     private final List<Leg> legs;
 
-    public Journey(List<Leg> legs) {
+    public Journey(List<Leg> legs, Departure departure, Stop fromStop, Stop toStop, int par, float par1) {
         this.legs = List.copyOf(legs);
     }
 
