@@ -6,8 +6,8 @@ package service;
 
 import java.util.List;
 import domain.Departure;
-import filter.FilterService;
 import filter.FilterSettings;
+import filter.FilterService;
 
 public class DeparturesService {
     public List<Departure> getFilteredDepartures(List<Departure> all, FilterSettings fs) {

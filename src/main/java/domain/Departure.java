@@ -1,7 +1,5 @@
 package domain;
 
-
-
 import shared.Mode;
 import java.time.LocalDateTime;
 

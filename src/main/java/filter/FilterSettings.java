@@ -1,6 +1,7 @@
 package filter;
 
 import shared.Mode;
+
 import java.util.EnumSet;
 
 // Hvilke transporttyper er tillatt når vi viser lister?

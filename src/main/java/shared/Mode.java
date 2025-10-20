@@ -1,6 +1,6 @@
 package shared;
 
-// Typer transport vi støtter 
+// Typer transport vi støtter
 
 
 public enum Mode {

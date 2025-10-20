@@ -21,4 +21,3 @@ public class InMemoryPreferencesStore implements PreferencesStore {
                 : EnumSet.copyOf(modes);
     }
 }
-
