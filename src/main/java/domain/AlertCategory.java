@@ -1,4 +1,4 @@
 package domain;
 public enum AlertCategory {
-    SERVICE, PAYMENT, SYSTEM
+    SERVICE, PAYMENT, SYSTEM , DELAY, CANCELLATION, PLATFORM_CHANGE, DISRUPTION, INFO           
 }

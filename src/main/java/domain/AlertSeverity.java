@@ -1,4 +1,4 @@
 package domain;
 public enum AlertSeverity {
-    INFO, WARN, CRITICAL
+    LOW, MEDIUM, HIGH, INFO, WARN, CRITICAL
 }
