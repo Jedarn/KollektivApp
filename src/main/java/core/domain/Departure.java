@@ -11,14 +11,16 @@ public class Departure {
     private final String destination;     // retning/sluttstopp
     private final LocalDateTime plannedTime; // planlagt tid
     private final int delayMinutes;       // forsinkelse i min
+    private final int availableSeats; // mengden tilgjengelige seter
 
     public Departure(Mode mode, String line, String destination,
-                     LocalDateTime plannedTime, int delayMinutes) {
+                     LocalDateTime plannedTime, int delayMinutes, int availableSeats) {
         this.mode = mode;
         this.line = line;
         this.destination = destination;
         this.plannedTime = plannedTime;
         this.delayMinutes = delayMinutes;
+        this.availableSeats = availableSeats;
     }
 
     public Mode getMode() { return mode; }
@@ -26,4 +28,8 @@ public class Departure {
     public String getDestination() { return destination; }
     public LocalDateTime getPlannedTime() { return plannedTime; }
     public int getDelayMinutes() { return delayMinutes; }
+
+    public int getAvailableSeats() {
+        return availableSeats;
+    }
 }
