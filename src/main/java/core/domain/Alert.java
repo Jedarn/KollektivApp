@@ -28,6 +28,16 @@ public class Alert {
             AlertCategory category,
             AlertSeverity severity,
             String message,
+            LocalDateTime createdAt
+    ) {
+        this(id, category, severity, message, createdAt, List.of(), null, null, null);
+    }
+
+    public Alert(
+            String id,
+            AlertCategory category,
+            AlertSeverity severity,
+            String message,
             LocalDateTime createdAt,
             List<Mode> modes,
             String line,
