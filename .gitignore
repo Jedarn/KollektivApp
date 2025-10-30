@@ -24,3 +24,8 @@ hs_err_pid*
 replay_pid*
 
 .fake
+
+# Local configs and files
+.idea/
+.vscode/
+target/
