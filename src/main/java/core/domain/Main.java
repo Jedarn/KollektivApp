@@ -1,6 +1,7 @@
 package core.domain;
 
 import core.domain.Stop;
+import shared.Mode;
 import core.port.StopRepository;
 import core.usecases.StopService;
 import infrastructure.db.MockStopRepository;
@@ -38,27 +39,33 @@ public class Main {
         
 
 
-        Alert a = new Alert("1", AlertCategory.SERVICE, AlertSeverity.INFO, "Starter app", LocalDateTime.now(),
+        Alert a = new Alert(
+            "1",
+            AlertCategory.SERVICE,
+            AlertSeverity.INFO,
+            "Starter app",
+            LocalDateTime.now()
+        );
         System.out.println("OK: " + a.getMessage());
 
 
-        Alert b = new alert("2", AlertCategory.DELAY, AlertSeverity.MEDIUM, "Buss 31 er forsinket 5 min", LocalDateTime.now(), 
-        List.of(core.domain.Mode.BUS), 
+        Alert b = new Alert("2", AlertCategory.DELAY, AlertSeverity.MEDIUM, "Buss 31 er forsinket 5 min", LocalDateTime.now(), 
+        List.of(shared.Mode.BUS), 
         "31", null, "oslo" );
 
-        Alert c = new alert("3", AlertCategory.INFO, AlertSeverity.LOW, "Informasjon om vedlikehold", LocalDateTime.now(), 
-        List.of(core.domain.Mode.TRAIN), "R10", null, "Oslo" );
+        Alert c = new Alert("3", AlertCategory.INFO, AlertSeverity.LOW, "Informasjon om vedlikehold", LocalDateTime.now(), 
+        List.of(shared.Mode.TRAIN), "R10", null, "Oslo" );
     
         
-        AlertSubscription sub = new AlertSubscripton( EnumSet.of(core.domain.Mode.BUS, core.domain.Mode.BUS), 
+        AlertSubscription sub = new AlertSubscription( EnumSet.of(Mode.BUS), 
         List.of("31"),
         List.of());
 
         AlertService alertService = new AlertService();
         var filtered = alertService.filterAlertsForUser(
-        List.of(a, b), 
+        List.of(a, b, c), 
         sub,
-        EnumSet.of(core.domain.Mode.Bus)
+        EnumSet.of(shared.Mode.BUS)
         );
 
         System.out.println("Filtrerte varsler for bruker:");
