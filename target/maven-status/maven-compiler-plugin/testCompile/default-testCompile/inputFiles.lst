@@ -1,4 +1,6 @@
-C:\Users\Jedar\OneDrive\Documents\GitHub\Gruppe13\src\test\java\domain\FilterServiceTest.java
-C:\Users\Jedar\OneDrive\Documents\GitHub\Gruppe13\src\test\java\domain\ProviderTest.java
-C:\Users\Jedar\OneDrive\Documents\GitHub\Gruppe13\src\test\java\domain\PaymentMethodTest.java
-C:\Users\Jedar\OneDrive\Documents\GitHub\Gruppe13\src\test\java\domain\AlertTest.java
+C:\Users\Jedar\OneDrive\Documents\GitHub\Gruppe13\src\test\java\app\FilterServiceTest.java
+C:\Users\Jedar\OneDrive\Documents\GitHub\Gruppe13\src\test\java\app\StopSearchServiceTest.java
+C:\Users\Jedar\OneDrive\Documents\GitHub\Gruppe13\src\test\java\app\AlertTest.java
+C:\Users\Jedar\OneDrive\Documents\GitHub\Gruppe13\src\test\java\app\PaymentMethodTest.java
+C:\Users\Jedar\OneDrive\Documents\GitHub\Gruppe13\src\test\java\app\ProviderTest.java
+C:\Users\Jedar\OneDrive\Documents\GitHub\Gruppe13\src\test\java\app\TransportAppIntegrationTest.java
