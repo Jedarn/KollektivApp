@@ -1,16 +1,26 @@
 
-
-// etter at man har hentet alle avganger:
-
 package core.usecases;
 
-import java.util.List;
-
 import core.domain.Departure;
-import core.domain.FilterSettings;
+import java.time.LocalDateTime;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class DeparturesService {
-    public List<Departure> getFilteredDepartures(List<Departure> all, FilterSettings fs) {
-        return FilterService.filterDepartures(all, fs);
+
+    public List<Departure> getUpcomingDepartures(List<Departure> allDepartures, LocalDateTime now) {
+        Objects.requireNonNull(allDepartures, "allDepartures");
+        Objects.requireNonNull(now, "now");
+
+        return allDepartures.stream()
+                .filter(d -> !getActualTime(d).isBefore(now))
+                .sorted(Comparator.comparing(this::getActualTime))
+                .collect(Collectors.toList());
+    }
+
+    private LocalDateTime getActualTime(Departure d) {
+        return d.getPlannedTime().plusMinutes(d.getDelayMinutes());
     }
 }
