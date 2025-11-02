@@ -1,10 +1,13 @@
 package core.domain;
-public class Ticket {
 
-    private String ticketId;
-    private float price;
-    private String qrCode;
-    private int providerId;
+/**
+ * Represents a purchased ticket tied to a specific provider.
+ */
+public class Ticket {
+    private final String ticketId;
+    private final float price;
+    private final String qrCode;
+    private final int providerId;
 
     public Ticket(String ticketId, float price, String qrCode, int providerId) {
         this.ticketId = ticketId;
@@ -14,12 +17,8 @@ public class Ticket {
     }
 
     public Ticket(float price, String qrCode, int providerId) {
-        this.price = price;
-        this.qrCode = qrCode;
-        this.providerId = providerId;
+        this(null, price, qrCode, providerId);
     }
-
-
 
     public String getTicketId() {
         return ticketId;
