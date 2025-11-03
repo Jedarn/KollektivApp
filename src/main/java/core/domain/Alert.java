@@ -20,22 +20,12 @@ public class Alert {
     private final String message;
     private final LocalDateTime createdAt;
 
-    private final List<Mode> modes;
-    private final String line;
-    private final String stopId;
-    private final String region;
+    private final List<Mode> modes;  // Transport modes affected (BUS, METRO, etc.)
+    private final String line;       // Specific line affected, e.g. "31"
+    private final String stopId;     // Stop ID related to the alert
+    private final String region;     // Optional region or city name
 
     
-    public Alert(
-            String id,
-            AlertCategory category,
-            AlertSeverity severity,
-            String message,
-            LocalDateTime createdAt
-    ) {
-        this(id, category, severity, message, createdAt, List.of(), null, null, null);
-    }
-
     public Alert(
             String id,
             AlertCategory category,
@@ -58,6 +48,24 @@ public class Alert {
         this.region = region;
     }
 
+    // Kortere konstruktør for vanlige alerts uten spesifikke linjer eller stopp
+    public Alert(String id,
+                 AlertCategory category,
+                 AlertSeverity severity,
+                 String message,
+                 LocalDateTime createdAt) {
+        this(
+            id,
+            category,
+            severity,
+            message,
+            createdAt,
+            List.of(),   
+            null,        
+            null,        
+            null         
+        );
+    }
     //Melding
      public Alert(String id, String message) {
         this(
