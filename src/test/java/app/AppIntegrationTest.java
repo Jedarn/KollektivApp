@@ -1,7 +1,8 @@
 package app;
-
+import core.usecases.AlertService;
+import core.usecases.FilterService;
+import core.usecases.JourneyService;
 import core.domain.*;
-import core.usecases.*;
 import core.dto.JourneyRequest;
 import shared.Mode;
 
@@ -9,7 +10,7 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.*;
 
-public class TransportAppIntegrationTest {
+public class AppIntegrationTest {
 
     public static void main(String[] args) {
 
@@ -49,7 +50,6 @@ public class TransportAppIntegrationTest {
         filteredDeps.forEach(d ->
                 System.out.println(d.getMode() + " line " + d.getLine()));
 
-        //  Legs & Itinerary
         List<Leg> legs = List.of(
                 new Leg(Mode.BUS, stopA.getName(), stopB.getName(), 10),
                 new Leg(Mode.METRO, stopB.getName(), stopC.getName(), 15)
@@ -118,7 +118,7 @@ public class TransportAppIntegrationTest {
                     + a.getMessage());
         }
 
-        // JourneyService demo
+        // JourneyService
         JourneyRequest request = new JourneyRequest("1", "3",
                 LocalDateTime.of(2025, 10, 25, 9, 45));
 
@@ -131,14 +131,14 @@ public class TransportAppIntegrationTest {
             System.out.println(j);
         }
 
-        // Favorite demo
+        // Favorite
         Favorite fav1 = new Favorite("Morning Route to Campus");
         System.out.println("\n--- Favorite Demo ---");
         System.out.println("Created favorite: " + fav1.getName());
         fav1.setName("Morning BUS 31 Route");
         System.out.println("Updated favorite: " + fav1.getName());
 
-        // Student profile demo
+        // Student profile
         System.out.println("\n--- Student Profile Demo ---");
         Studentprofile student = new Studentprofile("OsloMet", "ST123456", true);
         System.out.println("Institution: " + student.getInstitution());
