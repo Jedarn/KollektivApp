@@ -1,7 +1,8 @@
 package app;
-
+import core.usecases.AlertService;
+import core.usecases.FilterService;
+import core.usecases.JourneyService;
 import core.domain.*;
-import core.usecases.*;
 import core.dto.JourneyRequest;
 import shared.Mode;
 
