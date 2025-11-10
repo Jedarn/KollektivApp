@@ -1,15 +1,12 @@
 package core.domain;
 
-import core.domain.Stop;
+
 import shared.Mode;
 import core.port.StopRepository;
 import core.usecases.StopService;
 import infrastructure.db.MockStopRepository;
 
-import core.domain.Alert;
-import core.domain.AlertCategory;
-import core.domain.AlertSeverity;
-import core.domain.AlertSubscription;
+
 import core.usecases.AlertService;
 
 import java.time.LocalDateTime;

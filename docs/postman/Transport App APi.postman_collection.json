@@ -1,0 +1,356 @@
+{
+	"info": {
+		"_postman_id": "1aef5031-98bb-4fb4-8faa-797b30ec6847",
+		"name": "Transport App APi",
+		"description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49956749",
+		"_collection_link": "https://jedarn-105715.postman.co/workspace/fbfe9d97-0ec7-4de6-82be-3224b6354337/collection/49956749-1aef5031-98bb-4fb4-8faa-797b30ec6847?action=share&source=collection_link&creator=49956749"
+	},
+	"item": [
+		{
+			"name": "Get data",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": ""
+				},
+				"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+			},
+			"response": []
+		},
+		{
+			"name": "Post data",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"Successful POST request\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+							"});",
+							""
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"name\": \"Add your name in the body\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": ""
+				},
+				"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/stops",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"stops"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 10 Nov 2025 19:27:49 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": \"STOP:CAMPUS\",\n        \"name\": \"Campus\",\n        \"location\": \"Oslo University\"\n    },\n    {\n        \"id\": \"STOP:NYDALEN\",\n        \"name\": \"Nydalen\",\n        \"location\": \"Oslo\"\n    },\n    {\n        \"id\": \"STOP:OSLO-S\",\n        \"name\": \"Oslo S\",\n        \"location\": \"Oslo sentrum\"\n    },\n    {\n        \"id\": \"STOP:BUSS\",\n        \"name\": \"Bussterminalen\",\n        \"location\": \"Oslo sentrum\"\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/stops/STOP:OSLO-S",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"stops",
+								"STOP:OSLO-S"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 10 Nov 2025 19:28:36 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": \"STOP:OSLO-S\",\n    \"name\": \"Oslo S\",\n    \"location\": \"Oslo sentrum\"\n}"
+				}
+			]
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/stops/search?name=Os",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"stops",
+								"search"
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "Os"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 10 Nov 2025 19:28:53 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": \"STOP:OSLO-S\",\n        \"name\": \"Oslo S\",\n        \"location\": \"Oslo sentrum\"\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/departures/STOP:OSLO-S",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"departures",
+								"STOP:OSLO-S"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 10 Nov 2025 19:29:26 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"mode\": \"BUS\",\n        \"line\": \"31\",\n        \"destination\": \"Jernbanetorget\",\n        \"plannedTime\": \"2025-11-10T20:32:26.6453998\",\n        \"delayMinutes\": 0\n    },\n    {\n        \"mode\": \"TRAM\",\n        \"line\": \"12\",\n        \"destination\": \"Majorstuen\",\n        \"plannedTime\": \"2025-11-10T20:36:26.6453998\",\n        \"delayMinutes\": 1\n    },\n    {\n        \"mode\": \"METRO\",\n        \"line\": \"M2\",\n        \"destination\": \"Sentrum\",\n        \"plannedTime\": \"2025-11-10T20:44:26.6453998\",\n        \"delayMinutes\": 0\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/alerts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"alerts"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 10 Nov 2025 19:29:46 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": \"A1\",\n        \"category\": \"SERVICE\",\n        \"severity\": \"LOW\",\n        \"message\": \"Vedlikehold på T-banelinje 2 i helgen\",\n        \"createdAt\": \"2025-11-10T18:29:46.0655656\",\n        \"modes\": [],\n        \"line\": null,\n        \"stopId\": null,\n        \"region\": null\n    },\n    {\n        \"id\": \"A2\",\n        \"category\": \"DELAY\",\n        \"severity\": \"MEDIUM\",\n        \"message\": \"Forsinkelse på buss 31 grunnet trafikk\",\n        \"createdAt\": \"2025-11-10T19:44:46.0655656\",\n        \"modes\": [],\n        \"line\": null,\n        \"stopId\": null,\n        \"region\": null\n    },\n    {\n        \"id\": \"A3\",\n        \"category\": \"INFO\",\n        \"severity\": \"INFO\",\n        \"message\": \"Ny ruteplan trer i kraft fra mandag\",\n        \"createdAt\": \"2025-11-10T15:29:46.0655656\",\n        \"modes\": [],\n        \"line\": null,\n        \"stopId\": null,\n        \"region\": null\n    }\n]"
+				}
+			]
+		}
+	]
+}

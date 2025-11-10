@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "TransportApp",
+            "request": "launch",
+            "mainClass": "app.TransportApp",
+            "projectName": "gruppe13"
+        },
+        {
+            "type": "java",
             "name": "TransportAppIntegrationTest",
             "request": "launch",
             "mainClass": "app.TransportAppIntegrationTest",
