@@ -1,15 +1,17 @@
 package app;
-
 import core.domain.*;
-import core.usecases.*;
 import core.dto.JourneyRequest;
+import core.dto.SeatAvailabilityDto;
+import core.port.StopRepository;
+import core.port.out.SeatAvailabilityPort;
+import core.usecases.*;
 import shared.Mode;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.*;
 
-public class TransportAppIntegrationTest {
+public class AppIntegrationTest {
 
     public static void main(String[] args) {
 
@@ -20,10 +22,19 @@ public class TransportAppIntegrationTest {
         Stop stopB = new Stop("2", "Campus B", "Central Zone");
         Stop stopC = new Stop("3", "Downtown", "City Center");
 
+        StopRepository stopRepo = new StopRepository() {
+                private final List<Stop> stops = List.of(stopA, stopB, stopC);
+                public Optional<Stop> findById(String id) {return stops.stream().filter(s -> s.getId().equals(id)).findFirst();}
+                public List<Stop> findAll() {return stops; }
+        };
+
         System.out.println("\n--- Stops ---");
-        System.out.printf("%s (%s)%n", stopA.getName(), stopA.getLocation());
-        System.out.printf("%s (%s)%n", stopB.getName(), stopB.getLocation());
-        System.out.printf("%s (%s)%n", stopC.getName(), stopC.getLocation());
+        stopRepo.findAll().forEach(s -> System.out.printf("%s (%s)%n", s.getName(), s.getLocation()));
+
+        StopSearchService stopSearch = new StopSearchService(stopRepo);
+        List<Stop> found = stopSearch.searchStopsByName("Camp");
+        System.out.println("\n--- Stop Search Results for 'Camp' ---");
+        found.forEach(s -> System.out.println("Found: " + s.getName()));
 
         // Departures
         List<Departure> allDepartures = List.of(
@@ -39,6 +50,35 @@ public class TransportAppIntegrationTest {
         allDepartures.forEach(d ->
                 System.out.println(d.getMode() + " line " + d.getLine() + " → " + d.getDestination()));
 
+        
+        
+        DeparturesService departuresService = new DeparturesService();
+        List<Departure> upcoming = departuresService.getUpcomingDepartures(allDepartures, LocalDateTime.of(2025, 10, 25, 8, 30));
+
+        System.out.println("\n--- Upcoming Departures (sorted, delay included) ---");
+        upcoming.forEach(d -> {
+                LocalDateTime actual = d.getPlannedTime().plusMinutes(d.getDelayMinutes());
+                System.out.printf("%s line %s to %s at %s (delay %d min)%n",
+                        d.getMode(), d.getLine(), d.getDestination(), actual, d.getDelayMinutes());
+        });
+
+
+        SeatAvailabilityPort seatPort = tripId -> switch (tripId) {
+                case "TRIP:31" -> Optional.of(new SeatAvailability(tripId, 40, 25));
+                case "TRIP:M2" -> Optional.of(new SeatAvailability(tripId, 60, 50));
+                default -> Optional.empty();
+        };
+
+        GetSeatAvailabilityUseCase seatUseCase = new GetSeatAvailabilityUseCase(seatPort);
+
+        System.out.println("\n--- Seat Availability ---");
+        for (String tripId : List.of("TRIP:31", "TRIP:M2")) {
+                Optional<SeatAvailabilityDto> info = seatUseCase.execute(tripId);
+                info.ifPresentOrElse(
+                        s -> System.out.printf("%s -> %d/%d occupied (%.0f full)%n", s.tripId(), s.occupied(), s.capacity(), s.loadFactor() * 100), () -> System.out.println(tripId + " -> no data available")
+                );
+        }
+
         //  FilterService demonstration
         FilterSettings allAllowed = FilterSettings.allOn();
         FilterSettings busOnly = allAllowed.withAllowed(EnumSet.of(Mode.BUS));
@@ -49,7 +89,6 @@ public class TransportAppIntegrationTest {
         filteredDeps.forEach(d ->
                 System.out.println(d.getMode() + " line " + d.getLine()));
 
-        //  Legs & Itinerary
         List<Leg> legs = List.of(
                 new Leg(Mode.BUS, stopA.getName(), stopB.getName(), 10),
                 new Leg(Mode.METRO, stopB.getName(), stopC.getName(), 15)
@@ -118,7 +157,7 @@ public class TransportAppIntegrationTest {
                     + a.getMessage());
         }
 
-        // JourneyService demo
+        // JourneyService
         JourneyRequest request = new JourneyRequest("1", "3",
                 LocalDateTime.of(2025, 10, 25, 9, 45));
 
@@ -131,14 +170,14 @@ public class TransportAppIntegrationTest {
             System.out.println(j);
         }
 
-        // Favorite demo
+        // Favorite
         Favorite fav1 = new Favorite("Morning Route to Campus");
         System.out.println("\n--- Favorite Demo ---");
         System.out.println("Created favorite: " + fav1.getName());
         fav1.setName("Morning BUS 31 Route");
         System.out.println("Updated favorite: " + fav1.getName());
 
-        // Student profile demo
+        // Student profile
         System.out.println("\n--- Student Profile Demo ---");
         Studentprofile student = new Studentprofile("OsloMet", "ST123456", true);
         System.out.println("Institution: " + student.getInstitution());

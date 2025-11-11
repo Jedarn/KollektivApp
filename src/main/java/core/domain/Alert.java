@@ -1,9 +1,12 @@
 package core.domain;
 
+import shared.Mode;
+
+
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
-import shared.Mode;
+
 
 /**
  * Represents a real-time alert for public transport disruptions,
@@ -44,6 +47,40 @@ public class Alert {
         this.stopId = stopId;
         this.region = region;
     }
+
+    // Kortere konstruktør for vanlige alerts uten spesifikke linjer eller stopp
+    public Alert(String id,
+                 AlertCategory category,
+                 AlertSeverity severity,
+                 String message,
+                 LocalDateTime createdAt) {
+        this(
+            id,
+            category,
+            severity,
+            message,
+            createdAt,
+            List.of(),   
+            null,        
+            null,        
+            null         
+        );
+    }
+    //Melding
+     public Alert(String id, String message) {
+        this(
+            id,
+            AlertCategory.INFO,
+            AlertSeverity.LOW,
+            message,
+            LocalDateTime.now(),
+            List.of(),
+            null,
+            null,
+            null
+        );
+    }
+
 
     // ===== Getters =====
     public String getId() {

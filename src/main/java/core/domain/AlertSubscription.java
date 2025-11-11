@@ -2,7 +2,6 @@ package core.domain;
 
 import java.util.EnumSet;
 import java.util.List;
-import java.util.Objects;
 
 import shared.Mode;
 
@@ -16,12 +15,14 @@ public class AlertSubscription {
     private final List<String> stopIds;
 
 
-    public AlertSubscription(EnumSet<Mode> modes, List<String> lines, List<String> stopIds) {
+    public AlertSubscription(EnumSet<Mode> modes,
+        List<String> lines, 
+        List<String> stopIds) {
         this.modes = (modes == null || modes.isEmpty())
-                ? EnumSet.noneOf(Mode.class)
-                : EnumSet.copyOf(modes);
-        this.lines = lines == null ? List.of() : List.copyOf(lines);
-        this.stopIds = stopIds == null ? List.of() : List.copyOf(stopIds);
+            ? EnumSet.noneOf(Mode.class)
+            : EnumSet.copyOf(modes);
+        this.lines = (lines == null) ? List.of() : List.copyOf(lines);
+        this.stopIds = (stopIds == null) ? List.of() : List.copyOf(stopIds);
     }
 
 

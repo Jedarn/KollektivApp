@@ -1,4 +1,6 @@
 package core.domain; 
+
+
 public class Stop{
      private final String id; 
      private final String name; 
@@ -7,5 +9,13 @@ public class Stop{
       public Stop(String id, String name, String location)
        { this.id = id;
          this.name = name; 
-         this.location = location; } 
-public String getId() { return id; } public String getName() { return name; } public String getLocation() { return location; } }
+         this.location = location; }
+         
+         
+
+
+public String getId() { return id; } 
+
+public String getName() { return name; } 
+
+public String getLocation() { return location; } }

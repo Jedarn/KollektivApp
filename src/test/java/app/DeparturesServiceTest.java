@@ -20,7 +20,7 @@ public class DeparturesServiceTest {
     void returnsOnlyUpcomingDeparturesSortedByTime() {
         LocalDateTime now = LocalDateTime.of(2025, 10, 31, 12, 0);
 
-        // test avreiser:
+        // test av randome avreiser:
         Departure d1 = new Departure(Mode.BUS, "31", "Sentrum",
                 now.minusMinutes(10), 0); // past
         Departure d2 = new Departure(Mode.BUS, "31", "Grorud",
@@ -35,9 +35,9 @@ public class DeparturesServiceTest {
         var result = service.getUpcomingDepartures(all, now);
 
         // assertions
-        assertEquals(3, result.size(), "Only future departures should be included");
+        assertEquals(3, result.size(), "Kun fremtidige avganger skal inkluderes");
 
-        assertEquals("19", result.get(0).getLine(), "Departures should be sorted by actual time");
+        assertEquals("19", result.get(0).getLine(), "Avgangene skal sorteres etter faktisk tid");
         assertEquals("31", result.get(1).getLine());
         assertEquals("4", result.get(2).getLine());
     }
