@@ -1,6 +1,8 @@
 package api;
 
 import core.domain.Departure;
+import core.port.DepartureRepository;
+import core.port.StopRepository;
 import core.usecases.DeparturesService;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,24 +15,16 @@ public class DepartureController {
 
     private final DeparturesService departuresService;
 
-
-    public DepartureController() {
-        this.departuresService = new DeparturesService();
-
+    // Spring injiserer adaptere som implementerer portene
+    public DepartureController(DepartureRepository departureRepository,
+                               StopRepository stopRepository) {
+        this.departuresService = new DeparturesService(departureRepository, stopRepository);
     }
-
 
     @GetMapping("/{stopId}")
-    public List<Departure> getDepartures(@PathVariable String stopId) {
+    public List<Departure> getDepartures(@PathVariable String stopId,
+                                         @RequestParam(name = "limit", defaultValue = "10") int limit) {
         var now = LocalDateTime.now();
-        var departures = List.of(
-            new Departure(shared.Mode.BUS, "31", "Jernbanetorget", now.plusMinutes(3), 0),
-            new Departure(shared.Mode.TRAM, "12", "Majorstuen", now.plusMinutes(7), 1),
-            new Departure(shared.Mode.METRO, "M2", "Sentrum", now.plusMinutes(15), 0)
-        );
-
-
-        return departuresService.getUpcomingDepartures(departures, now);
+        return departuresService.getUpcomingDeparturesForStop(stopId, now, limit);
     }
-    
 }
