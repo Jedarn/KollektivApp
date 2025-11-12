@@ -1,40 +1,51 @@
 package api;
 
 import core.domain.Stop;
-import core.usecases.StopSearchService;
+import core.port.DepartureRepository;
+import core.port.StopRepository;
 import core.usecases.StopService;
-import infrastructure.db.MockStopRepository;
-import org.springframework.web.bind.annotation.*;
+import infrastructure.db.H2DatabaseInitializer;
+import infrastructure.db.H2DepartureRepository;
+import infrastructure.db.H2StopRepository;
+
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/stops")
 public class StopController {
-    private final StopService stopService;
-    private final StopSearchService stopSearchService;
+
+    private final StopService stopService;  
 
     public StopController() {
+        H2DatabaseInitializer.init();
 
-        var stopRepository = new MockStopRepository();
-        this.stopService = new StopService(stopRepository);
-        this.stopSearchService = new StopSearchService(stopRepository);
+        StopRepository stopRepo = new H2StopRepository();
+        DepartureRepository depRepo = new H2DepartureRepository();
+        this.stopService = new StopService(stopRepo, depRepo); 
     }
-    /**Hent alle stop */
+
+    // Liste alle stopp
     @GetMapping
-    public List<Stop> getAllStops() {
+    public List<Stop> getAll() {
         return stopService.getAllStops();
     }
 
-    /** Hent ett stopp etter ID */
+    // Hente ett stopp + avganger
     @GetMapping("/{id}")
-    public Stop getStopById(@PathVariable String id) {
-        return stopService.getStop(id).orElse(null);
+    public Object getOne(@PathVariable String id) {
+        return stopService.getStopOverview(id).orElse(null);
     }
 
-    /** Søk etter stopp på navn */
+
     @GetMapping("/search")
-    public List<Stop> searStops(@RequestParam String name) {
-        return stopSearchService.searchStopsByName(name);
+    public List<Stop> search(@RequestParam String name) {
+        return stopService.searchStopsByName(name);
     }
 }
