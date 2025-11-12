@@ -31,6 +31,7 @@ class FilterServiceTest {
     private Departure dep(Mode m) {
         return new Departure(
                 m,
+                "TRIP-" + m.name(),
                 "X",
                 "Y",
                 LocalDateTime.now(),

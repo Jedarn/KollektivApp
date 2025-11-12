@@ -21,13 +21,13 @@ public class DeparturesServiceTest {
         LocalDateTime now = LocalDateTime.of(2025, 10, 31, 12, 0);
 
         // test av randome avreiser:
-        Departure d1 = new Departure(Mode.BUS, "31", "Sentrum",
+        Departure d1 = new Departure(Mode.BUS, "TRIP-31-A", "31", "Sentrum",
                 now.minusMinutes(10), 0); // past
-        Departure d2 = new Departure(Mode.BUS, "31", "Grorud",
+        Departure d2 = new Departure(Mode.BUS, "TRIP-31-B", "31", "Grorud",
                 now.plusMinutes(15), 0); // future
-        Departure d3 = new Departure(Mode.TRAM, "19", "Majorstuen",
+        Departure d3 = new Departure(Mode.TRAM, "TRIP-19-A", "19", "Majorstuen",
                 now.plusMinutes(5), 2);  // slightly delayed
-        Departure d4 = new Departure(Mode.METRO, "4", "Storo",
+        Departure d4 = new Departure(Mode.METRO, "TRIP-4-A", "4", "Storo",
                 now.plusMinutes(20), 0); // future
 
         List<Departure> all = List.of(d1, d2, d3, d4);
