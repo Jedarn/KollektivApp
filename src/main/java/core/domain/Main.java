@@ -2,9 +2,11 @@ package core.domain;
 
 
 import shared.Mode;
+import core.port.DepartureRepository;
 import core.port.StopRepository;
 import core.usecases.StopService;
-import infrastructure.db.MockStopRepository;
+import infrastructure.db.H2DepartureRepository;
+import infrastructure.db.H2StopRepository;
 
 
 import core.usecases.AlertService;
@@ -19,18 +21,45 @@ public class Main {
 
     public static void main(String[] args) {
 
-        StopRepository stopRepository = new MockStopRepository();
-        StopService stopService = new StopService(stopRepository);
+
+        StopRepository stopRepo = new H2StopRepository();
+        DepartureRepository depRepo = new H2DepartureRepository();
+
+        StopService stopService = new StopService(stopRepo, depRepo);
 
         stopService.getStop("STOP:OSLO-S").ifPresentOrElse(
             stop -> System.out.println("Stopp funnet: " + stop.getName() + " på " + stop.getLocation()),
             () -> System.out.println("Stopp ikke funnet")
         );
 
+
+
+
+        //hent et stopp
+
+        stopService.getStop("STOP:OSLO-S").ifPresentOrElse(
+                stop -> System.out.println("Stopp funnet: " + stop.getName() + " på " + stop.getLocation()),
+                () -> System.out.println("Stopp ikke funnet")
+        );
+
+
+
+        // list stopp
         System.out.println("--- Alle stopp: ----");
         for (Stop s : stopService.getAllStops()) {
             System.out.println(s.getId() + " (" + s.getName() + ") - " + s.getLocation());
         }
+
+        // hent avganger for et stopp
+         System.out.println("--- Avganger for STOP:OSLO-S ----");
+        stopService.getStopOverview("STOP:OSLO-S").ifPresent(overview -> {
+            System.out.println("Stopp: " + overview.stop().getName());
+            overview.departures().forEach(d ->
+                    System.out.println(" - " + d.getLine() + " → " + d.getDestination() + " kl " + d.getPlannedTime())
+            );
+        });
+
+
 
 
         
