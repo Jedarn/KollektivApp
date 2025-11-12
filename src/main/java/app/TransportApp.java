@@ -3,6 +3,8 @@ package app;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import infrastructure.db.H2DatabaseInitializer;
+
 
 @SpringBootApplication(scanBasePackages = {
     "api",  // REST API-Kontrollere
@@ -14,6 +16,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class TransportApp {
 
     public static void main(String[] args) {
+        H2DatabaseInitializer.init();
         SpringApplication.run(TransportApp.class, args);
     }
 }
