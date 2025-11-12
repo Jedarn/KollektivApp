@@ -3,8 +3,12 @@ import core.domain.*;
 import core.dto.JourneyRequest;
 import core.dto.SeatAvailabilityDto;
 import core.port.StopRepository;
+import core.port.out.JourneyRealtimePort;
+import core.port.out.JourneyRepository;
 import core.port.out.SeatAvailabilityPort;
 import core.usecases.*;
+import infrastructure.db.InMemoryJourneyRepository;
+import infrastructure.realtime.MockJourneyRealtimeAdapter;
 import shared.Mode;
 
 import java.time.Duration;
@@ -38,11 +42,11 @@ public class AppIntegrationTest {
 
         // Departures
         List<Departure> allDepartures = List.of(
-                new Departure(Mode.BUS, "31", "Campus B",
+                new Departure(Mode.BUS, "TRIP:31", "31", "Campus B",
                         LocalDateTime.of(2025, 10, 25, 8, 30), 2),
-                new Departure(Mode.METRO, "M2", "Downtown",
+                new Departure(Mode.METRO, "TRIP:M2", "M2", "Downtown",
                         LocalDateTime.of(2025, 10, 25, 9, 0), 0),
-                new Departure(Mode.TRAM, "T1", "Old Town",
+                new Departure(Mode.TRAM, "TRIP:T1", "T1", "Old Town",
                         LocalDateTime.of(2025, 10, 25, 9, 15), 5)
         );
 
@@ -161,14 +165,24 @@ public class AppIntegrationTest {
         JourneyRequest request = new JourneyRequest("1", "3",
                 LocalDateTime.of(2025, 10, 25, 9, 45));
 
-        JourneyService journeyService = new JourneyService();
+        JourneyRealtimePort realtimePort = new MockJourneyRealtimeAdapter();
+        JourneyRepository journeyRepository = new InMemoryJourneyRepository();
+        JourneyService journeyService = new JourneyService(realtimePort, seatPort, journeyRepository);
         List<Journey> foundJourneys = journeyService.findJourneys(request, allAllowed);
+        var cachedSnapshots = journeyService.getCachedSnapshots(request);
 
         System.out.println("\n--- JourneyService Demo ---");
         System.out.println("Total mock journeys: " + foundJourneys.size());
         for (Journey j : foundJourneys) {
             System.out.println(j);
         }
+        System.out.println("Lagrede kapasitetstall:");
+        cachedSnapshots.forEach(snapshot -> {
+            var seatInfo = snapshot.seatAvailability()
+                    .map(sa -> sa.getAvailable() + "/" + sa.getCapacity() + " ledige")
+                    .orElse("ingen data");
+            System.out.printf("%s -> %s%n", snapshot.tripId(), seatInfo);
+        });
 
         // Favorite
         Favorite fav1 = new Favorite("Morning Route to Campus");

@@ -1,63 +1,97 @@
 package core.usecases;
 
-import core.domain.Departure;
 import core.domain.FilterSettings;
 import core.domain.Journey;
-import core.domain.Leg;
-import core.domain.Stop;
+import core.domain.JourneySnapshot;
+import core.domain.SeatAvailability;
 import core.dto.JourneyRequest;
-import shared.Mode;
+import core.port.out.JourneyRealtimePort;
+import core.port.out.JourneyRepository;
+import core.port.out.SeatAvailabilityPort;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class JourneyService {
+
+    private final JourneyRealtimePort realtimePort;
+    private final SeatAvailabilityPort seatAvailabilityPort;
+    private final JourneyRepository journeyRepository;
+
+    public JourneyService(JourneyRealtimePort realtimePort,
+                          SeatAvailabilityPort seatAvailabilityPort,
+                          JourneyRepository journeyRepository) {
+        this.realtimePort = Objects.requireNonNull(realtimePort, "realtimePort");
+        this.seatAvailabilityPort = Objects.requireNonNull(seatAvailabilityPort, "seatAvailabilityPort");
+        this.journeyRepository = Objects.requireNonNull(journeyRepository, "journeyRepository");
+    }
+
     public List<Journey> findJourneys(JourneyRequest request, FilterSettings filterSettings) {
-        List<Journey> allJourneys = generateMockJourneys(request);
+        Objects.requireNonNull(request, "request");
+        Objects.requireNonNull(filterSettings, "filterSettings");
+        List<JourneySnapshot> snapshots = refreshSnapshots(request);
+        List<Journey> allJourneys = snapshots.stream()
+                .map(JourneySnapshot::journey)
+                .toList();
         return getFilteredJourneys(allJourneys, filterSettings);
     }
 
+    public List<JourneySnapshot> refreshSnapshots(JourneyRequest request) {
+        Objects.requireNonNull(request, "request");
+        List<Journey> realtimeJourneys = realtimePort.fetchJourneys(request);
+        List<JourneySnapshot> snapshots = realtimeJourneys.stream()
+                .map(this::createSnapshot)
+                .toList();
+        journeyRepository.replaceSnapshots(request, snapshots);
+        return snapshots;
+    }
+
+    public List<JourneySnapshot> getCachedSnapshots(JourneyRequest request) {
+        Objects.requireNonNull(request, "request");
+        return journeyRepository.findSnapshots(request);
+    }
+
+    public List<JourneySnapshot> getFilteredSnapshots(JourneyRequest request, FilterSettings filterSettings) {
+        Objects.requireNonNull(request, "request");
+        Objects.requireNonNull(filterSettings, "filterSettings");
+        List<JourneySnapshot> snapshots = getCachedSnapshots(request);
+        if (snapshots.isEmpty()) {
+            snapshots = refreshSnapshots(request);
+        }
+        var allowedTripIds = FilterService.filterJourneys(
+                        snapshots.stream().map(JourneySnapshot::journey).toList(),
+                        filterSettings)
+                .stream()
+                .map(j -> j.getDeparture() != null ? j.getDeparture().getTripId() : null)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+
+        return snapshots.stream()
+                .filter(snapshot -> allowedTripIds.contains(snapshot.tripId()))
+                .toList();
+    }
+
     public List<Journey> getFilteredJourneys(List<Journey> allJourneys, FilterSettings filterSettings) {
+        Objects.requireNonNull(allJourneys, "allJourneys");
+        Objects.requireNonNull(filterSettings, "filterSettings");
         return FilterService.filterJourneys(allJourneys, filterSettings);
     }
 
-    private List<Journey> generateMockJourneys(JourneyRequest request) {
-        List<Journey> journeys = new ArrayList<>();
+    private JourneySnapshot createSnapshot(Journey journey) {
+        var departure = journey.getDeparture();
+        String tripId = departure != null ? departure.getTripId() : "journey-" + journey.hashCode();
+        Optional<SeatAvailability> seatAvailability = departure == null
+                ? Optional.empty()
+                : seatAvailabilityPort.findByTripId(tripId);
 
-        Stop fromStop = new Stop(request.getFromStopId(), "Sentralstasjonen", "Sentrum");
-        Stop toStop = new Stop(request.getToStopId(), "Universitet", "Campus");
-
-        LocalDateTime arrivalTime = request.getArrivalTime();
-        LocalDateTime firstDepartureTime = arrivalTime.minusMinutes(40);
-
-        List<Leg> busLegs = List.of(
-                new Leg(Mode.BUS, fromStop.getName(), "Campus B", 20),
-                new Leg(Mode.BUS, "Campus B", toStop.getName(), 10)
+        return new JourneySnapshot(
+                tripId,
+                journey,
+                seatAvailability,
+                LocalDateTime.now()
         );
-        Departure busDeparture = new Departure(
-                Mode.BUS,
-                "31",
-                toStop.getName(),
-                firstDepartureTime,
-                0
-        );
-        journeys.add(new Journey(busLegs, busDeparture, fromStop, toStop, 35, 38.0f));
-
-        List<Leg> multimodalLegs = List.of(
-                new Leg(Mode.BUS, fromStop.getName(), "Metro Station", 12),
-                new Leg(Mode.WALK, "Metro Station", "Metro Station Entrance", 5),
-                new Leg(Mode.METRO, "Metro Station Entrance", toStop.getName(), 15)
-        );
-        Departure metroDeparture = new Departure(
-                Mode.METRO,
-                "M2",
-                toStop.getName(),
-                firstDepartureTime.plusMinutes(5),
-                0
-        );
-        journeys.add(new Journey(multimodalLegs, metroDeparture, fromStop, toStop, 45, 41.5f));
-
-        return journeys;
     }
 }
