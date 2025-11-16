@@ -30,5 +30,7 @@ public class FlowMockTest {
         Stop stop = stops.get(0);
         assertNotNull(stop.getId());
         assertFalse(stop.getId().isBlank());
+
+        // Departure, Leg eller Journey for å teste "avganger". Departures har ingen relasjon til Stop-objekter.
     }
 }
