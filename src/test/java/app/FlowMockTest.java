@@ -23,6 +23,12 @@ public class FlowMockTest {
 
         GetSeatAvailabilityUseCase seatAvailabilityUseCase = new GetSeatAvailabilityUseCase(SeatAvailabilityMockAdapter);
 
+        // Search for stop section
+        List<Stop> stops = stopSearchService.searchStopsByName("Oslo S");
+        assertFalse(stops.isEmpty(), "Stop search returned no results");
 
+        Stop stop = stops.get(0);
+        assertNotNull(stop.getId());
+        assertFalse(stop.getId().isBlank());
     }
 }
