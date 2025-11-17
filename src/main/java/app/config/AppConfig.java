@@ -6,6 +6,7 @@ package app.config;
  */
 
 import core.port.StopRepository;
+import core.port.DepartureRepository;
 import core.port.out.JourneyRealtimePort;
 import core.port.out.JourneyRepository;
 import core.port.out.SeatAvailabilityPort;
@@ -15,6 +16,7 @@ import core.usecases.JourneyService;
 import core.usecases.StopSearchService;
 import core.usecases.StopService;
 import infrastructure.db.InMemoryJourneyRepository;
+import infrastructure.db.H2DepartureRepository;
 import infrastructure.db.MockStopRepository;
 import infrastructure.db.SeatAvailabilityMockAdapter;
 import infrastructure.realtime.MockJourneyRealtimeAdapter;
@@ -30,8 +32,14 @@ public class AppConfig {
     }
 
     @Bean
-    public StopService stopService(StopRepository stopRepository) {
-        return new StopService(stopRepository);
+    public DepartureRepository departureRepository() {
+        return new H2DepartureRepository();
+    }
+
+    @Bean
+    public StopService stopService(StopRepository stopRepository,
+                                  DepartureRepository departureRepository) {
+        return new StopService(stopRepository, departureRepository);
     }
 
     @Bean

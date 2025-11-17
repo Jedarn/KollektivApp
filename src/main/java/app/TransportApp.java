@@ -7,10 +7,10 @@ import infrastructure.db.H2DatabaseInitializer;
 
 
 @SpringBootApplication(scanBasePackages = {
-    "api",  // REST API-Kontrollere
-    "core", // domenemodeller, usecases
+    "app",            // Spring Boot-klasser og API-kontrollere
+    "core",           // domenemodeller og usecases
     "infrastructure", // repositorier og adaptere
-    "shared" // enums og hjelpestrukturer
+    "shared"          // enums og hjelpestrukturer
 })
 
 public class TransportApp {
