@@ -15,6 +15,10 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+/**
+ Tjeneste for henting og filtrering av reiser.
+ */
+
 public class JourneyService {
 
     private final JourneyRealtimePort realtimePort;
@@ -22,8 +26,8 @@ public class JourneyService {
     private final JourneyRepository journeyRepository;
 
     public JourneyService(JourneyRealtimePort realtimePort,
-                          SeatAvailabilityPort seatAvailabilityPort,
-                          JourneyRepository journeyRepository) {
+            SeatAvailabilityPort seatAvailabilityPort,
+            JourneyRepository journeyRepository) {
         this.realtimePort = Objects.requireNonNull(realtimePort, "realtimePort");
         this.seatAvailabilityPort = Objects.requireNonNull(seatAvailabilityPort, "seatAvailabilityPort");
         this.journeyRepository = Objects.requireNonNull(journeyRepository, "journeyRepository");
@@ -62,8 +66,8 @@ public class JourneyService {
             snapshots = refreshSnapshots(request);
         }
         var allowedTripIds = FilterService.filterJourneys(
-                        snapshots.stream().map(JourneySnapshot::journey).toList(),
-                        filterSettings)
+                snapshots.stream().map(JourneySnapshot::journey).toList(),
+                filterSettings)
                 .stream()
                 .map(j -> j.getDeparture() != null ? j.getDeparture().getTripId() : null)
                 .filter(Objects::nonNull)
@@ -91,7 +95,6 @@ public class JourneyService {
                 tripId,
                 journey,
                 seatAvailability,
-                LocalDateTime.now()
-        );
+                LocalDateTime.now());
     }
 }

@@ -8,7 +8,9 @@ import core.port.StopRepository;
 import java.util.List;
 import java.util.Optional;
 
-
+/**
+ Tjeneste for oppslag av stopp og enkel oversiktsinformasjon.
+ */
 
 public class StopService {
     

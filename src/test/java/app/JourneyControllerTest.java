@@ -1,5 +1,10 @@
 package app;
 
+/**
+ Enhetstest for JourneyController som sjekker at sanntidsdata, snapshots og
+ setekapasitet blir koblet riktig sammen gjennom use case-laget.
+ */
+
 import app.api.JourneyController;
 import app.api.dto.JourneySnapshotResponse;
 import core.domain.Departure;

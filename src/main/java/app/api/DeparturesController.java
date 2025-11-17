@@ -11,6 +11,10 @@ import org.springframework.web.bind.annotation.RestController;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+REST-endepunkter for avganger per stopp, inkludert filtrering av kommende avganger.
+ */
+
 @RestController
 @RequestMapping("/api/departures")
 public class DeparturesController {

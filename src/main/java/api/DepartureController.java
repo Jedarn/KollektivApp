@@ -11,6 +11,10 @@ import shared.Mode;
 import java.time.LocalDateTime;
 import java.util.List;
 
+
+/**
+En enkel mock-endepunkt for avganger, brukt til testing uten eksterne datakilder.
+ */
 @RestController
 @RequestMapping("/api/departures")
 public class DepartureController {

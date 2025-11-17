@@ -1,5 +1,9 @@
 package core.domain;
 
+/**
+ En enkel favorittmarkering, brukt for lagrede stopp eller ruter.
+ */
+
 public class Favorite {
     private String name;
 

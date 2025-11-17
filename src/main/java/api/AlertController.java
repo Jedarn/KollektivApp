@@ -1,5 +1,9 @@
 package api;
 
+/**
+Mock-endepunkt for varsler, brukt uten ekstern datakilde.
+ */
+
 import core.domain.Alert;
 import core.domain.AlertCategory;
 import core.domain.AlertSeverity;
@@ -10,7 +14,6 @@ import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 
 @RestController
 @RequestMapping("/api/alerts")

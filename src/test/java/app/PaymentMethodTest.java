@@ -6,6 +6,10 @@ import core.domain.PaymentMethod;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ Enhetstest for PaymentMethod som verifiserer at konstruktør og getters fungerer som forventet.
+ */
+
 public class PaymentMethodTest {
     @Test
     void constructorAndGetters_work() {

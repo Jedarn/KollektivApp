@@ -7,6 +7,10 @@ import core.domain.ProviderType;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ Enhetstest for Provider som sjekker at konstruktør og getters returnerer riktige verdier.
+ */
+
 public class ProviderTest {
     @Test
     void constructorAndGetters_work() {

@@ -1,5 +1,9 @@
 package core.dto;
 
+/**
+Forespørsel for reisesøk, med fra–til-stopp og ønsket ankomsttid.
+ */
+
 import java.time.LocalDateTime;
 
 public class JourneyRequest {

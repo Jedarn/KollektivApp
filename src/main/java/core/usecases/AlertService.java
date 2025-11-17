@@ -7,11 +7,16 @@ import java.util.EnumSet;
 import java.util.List;
 import shared.Mode;
 
-/**
- * Application service responsible for filtering alerts according to a user's
- * notification subscription and the modes that are currently allowed.
- */
+
 public class AlertService {
+
+        /**
+     * Filtrerer alle tilgjengelige varsler og returnerer kun de som er relevante
+     * for brukeren basert på
+     *  hvilke transportmidler brukeren har tillatt (userAllowedModes)
+     *  hvilke linjer brukeren abonnerer på
+     *  hvilke stopp brukeren abonnerer på
+     */
 
     public List<Alert> filterAlertsForUser(
             List<Alert> allAlerts,

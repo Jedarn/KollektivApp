@@ -18,6 +18,11 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ Enhetstester for JourneyService, med fokus på caching av snapshots,
+ setekapasitet og filtrering basert på FilterSettings.
+ */
+
 class JourneyServiceTest {
 
     private final JourneyRequest request = new JourneyRequest("STOP:A", "STOP:B",

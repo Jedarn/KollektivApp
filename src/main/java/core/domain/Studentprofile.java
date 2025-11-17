@@ -1,5 +1,10 @@
 package core.domain;
 
+/**
+ Domenemodell for studentinformasjon, brukes for å knytte studentstatus
+ til rabattregler og identifikasjon mot institusjon.
+ */
+
 public class Studentprofile {
     private String institution;
     private String studentId;

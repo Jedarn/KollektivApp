@@ -10,6 +10,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+/**
+ REST endepunkter for oppslag og søk av stoppesteder.
+ */
+
 @RestController
 @RequestMapping("/api/stops")
 public class StopController {

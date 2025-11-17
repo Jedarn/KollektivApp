@@ -1,5 +1,9 @@
 package app.api;
 
+/**
+REST-endepunkt for henting av varsler fra mocken.
+ */
+
 import app.providers.MockAlertProvider;
 import core.domain.Alert;
 import org.springframework.web.bind.annotation.GetMapping;

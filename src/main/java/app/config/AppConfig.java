@@ -1,5 +1,10 @@
 package app.config;
 
+/**
+ Konfigurerer applikasjonens beans for bruk i Spring. Binder mock-adaptere og
+ use cases sammen under kjøring.
+ */
+
 import core.port.StopRepository;
 import core.port.out.JourneyRealtimePort;
 import core.port.out.JourneyRepository;

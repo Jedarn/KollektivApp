@@ -2,6 +2,13 @@ package core.domain;
 
 import java.util.Objects;
 
+
+/**
+ Domeneklasse som beskriver hvor mange seter som er tilgjengelige
+ på en spesifikk tur (tripId). Brukes til å vise sanntids kapasitetsdata
+ for buss/tog/trikk i appen.
+ */
+ 
 public final class SeatAvailability {
     private final String tripId;
     private final int capacity;

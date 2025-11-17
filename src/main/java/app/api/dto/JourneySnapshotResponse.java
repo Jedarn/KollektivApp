@@ -1,5 +1,9 @@
 package app.api.dto;
 
+/**
+Responsmodell for et reisesnapshot, inkludert setekapasitet og tidspunkt hentet.
+ */
+
 import core.domain.Journey;
 import core.dto.SeatAvailabilityDto;
 

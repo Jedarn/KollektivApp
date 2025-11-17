@@ -1,4 +1,9 @@
 package core.domain;
+
+/**
+ Betalingsmetode med visningsnavn og aktiv status.
+ */
+
 public class PaymentMethod {
 
     private final String id;

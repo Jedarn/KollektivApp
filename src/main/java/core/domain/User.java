@@ -1,5 +1,11 @@
 package core.domain;
 
+
+/**
+ Domenemodell for en bruker som inneholder grunnleggende info som rolle,
+ språkvalg og om brukeren har studentstatus.
+ */
+
 import java.util.UUID;
 
 public class User {

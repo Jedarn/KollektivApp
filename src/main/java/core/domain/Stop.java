@@ -1,6 +1,11 @@
 package core.domain; 
 
 
+/**
+ Domenemodell for et stoppested. 
+ Inneholder ID, navn og lokasjonsbeskrivelse.
+ */
+
 public class Stop{
      private final String id; 
      private final String name; 

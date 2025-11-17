@@ -10,6 +10,11 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ Enhetstester for StopSearchService som ester prefikssøk, case-insensitivitet
+ og håndtering av tomme søk.
+ */
+
 public class StopSearchServiceTest {
     private StopSearchService stopSearchService;
 

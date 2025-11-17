@@ -10,6 +10,12 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
+
+/**
+ Enkel in-memory implementasjon av JourneyRepository.
+ Brukes som cache under utvikling og testing.
+ */
+
 public class InMemoryJourneyRepository implements JourneyRepository {
 
     private final Map<RequestKey, List<JourneySnapshot>> storage = new ConcurrentHashMap<>();
