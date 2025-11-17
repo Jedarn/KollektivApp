@@ -50,14 +50,17 @@ public class Main {
             System.out.println(s.getId() + " (" + s.getName() + ") - " + s.getLocation());
         }
 
-        // hent avganger for et stopp
-         System.out.println("--- Avganger for STOP:OSLO-S ----");
+      // hent avganger for et stopp
+        System.out.println("--- Avganger for STOP:OSLO-S ----");
         stopService.getStopOverview("STOP:OSLO-S").ifPresent(overview -> {
             System.out.println("Stopp: " + overview.stop().getName());
-            overview.departures().forEach(d ->
-                    System.out.println(" - " + d.getLine() + " → " + d.getDestination() + " kl " + d.getPlannedTime())
-            );
-        });
+            overview.departures().forEach(d -> {
+                String delay = d.getDelayMinutes() > 0 ? " (+" + d.getDelayMinutes() + " min)" : "";
+                System.out.println(" - " + d.getLine() + " → " + d.getDestination()
+                        + " kl " + d.getPlannedTime() + delay);
+    });
+});
+
 
 
 
