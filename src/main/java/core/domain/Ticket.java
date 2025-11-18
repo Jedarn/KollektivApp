@@ -1,38 +1,36 @@
 package core.domain;
 
-/**
- * Represents a purchased ticket tied to a specific provider.
- */
+import java.util.UUID;
+
 public class Ticket {
-    private final String ticketId;
+
+    private final String id;
     private final float price;
-    private final String qrCode;
-    private final int providerId;
+    private final String route;
+    private final int seatNumber;
 
-    public Ticket(String ticketId, float price, String qrCode, int providerId) {
-        this.ticketId = ticketId;
+    private String calendarEventId;
+
+    public Ticket(float price, String route, int seatNumber) {
+        this.id = UUID.randomUUID().toString();
         this.price = price;
-        this.qrCode = qrCode;
-        this.providerId = providerId;
+        this.route = route;
+        this.seatNumber = seatNumber;
     }
 
-    public Ticket(float price, String qrCode, int providerId) {
-        this(null, price, qrCode, providerId);
+    public String getId() { return id; }
+    public float getPrice() { return price; }
+    public String getRoute() { return route; }
+    public int getSeatNumber() { return seatNumber; }
+
+
+
+      public String getCalendarEventId() {
+        return calendarEventId;
     }
 
-    public String getTicketId() {
-        return ticketId;
-    }
-
-    public float getPrice() {
-        return price;
-    }
-
-    public String getQrCode() {
-        return qrCode;
-    }
-
-    public int getProviderId() {
-        return providerId;
+    
+    public void setCalendarEventId(String calendarEventId) {
+        this.calendarEventId = calendarEventId;
     }
 }

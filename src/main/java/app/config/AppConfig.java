@@ -6,6 +6,8 @@ package app.config;
  */
 
 import core.port.StopRepository;
+import api.CalendarController;
+import core.port.DepartureRepository;
 import core.port.out.JourneyRealtimePort;
 import core.port.out.JourneyRepository;
 import core.port.out.SeatAvailabilityPort;
@@ -15,14 +17,32 @@ import core.usecases.JourneyService;
 import core.usecases.StopSearchService;
 import core.usecases.StopService;
 import infrastructure.db.InMemoryJourneyRepository;
+import infrastructure.db.H2DepartureRepository;
 import infrastructure.db.MockStopRepository;
 import infrastructure.db.SeatAvailabilityMockAdapter;
 import infrastructure.realtime.MockJourneyRealtimeAdapter;
+import core.port.out.CalendarSyncPort;
+import core.usecases.CancelTicketUseCase;
+import core.usecases.BuyTicketUseCase;
+import infrastructure.db.InMemoryTicketRepository;
+
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import core.port.out.TicketRepository;
+
 @Configuration
 public class AppConfig {
+
+    private final CalendarSyncPort calendarSyncPort;
+
+    private final CalendarController calendarController;
+
+    AppConfig(CalendarController calendarController, CalendarSyncPort calendarSyncPort) {
+        this.calendarController = calendarController;
+        this.calendarSyncPort = calendarSyncPort;
+    }
 
     @Bean
     public StopRepository stopRepository() {
@@ -30,8 +50,14 @@ public class AppConfig {
     }
 
     @Bean
-    public StopService stopService(StopRepository stopRepository) {
-        return new StopService(stopRepository);
+    public DepartureRepository departureRepository() {
+        return new H2DepartureRepository();
+    }
+
+    @Bean
+    public StopService stopService(StopRepository stopRepository,
+                                  DepartureRepository departureRepository) {
+        return new StopService(stopRepository, departureRepository);
     }
 
     @Bean
@@ -70,4 +96,21 @@ public class AppConfig {
                                          JourneyRepository journeyRepository) {
         return new JourneyService(journeyRealtimePort, seatAvailabilityPort, journeyRepository);
     }
+
+    @Bean
+    public TicketRepository ticketRepository() {
+        return new InMemoryTicketRepository();
+    }
+
+  @Bean
+public BuyTicketUseCase buyTicketUseCase() {
+    return new BuyTicketUseCase(ticketRepository(), calendarSyncPort);
+}
+
+@Bean
+public CancelTicketUseCase cancelTicketUseCase() {
+    return new CancelTicketUseCase(ticketRepository());
+}
+
+
 }
