@@ -8,8 +8,9 @@ import infrastructure.google.GoogleCalendarConfig;
 
 
 @SpringBootApplication(scanBasePackages = {
-    "api",  // REST API-Kontrollere
-    "core", // domenemodeller, usecases
+    "app",            // Spring Boot-klasser og API-kontrollere
+    "api",            // API-kontrollere under egen pakke
+    "core",           // domenemodeller og usecases
     "infrastructure", // repositorier og adaptere
     "shared", // enums og hjelpestrukturer
     "app"

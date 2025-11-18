@@ -20,7 +20,6 @@ import java.util.List;
 /**
 REST endepunkter for reisesøk og henting av snapshots med setekapasitet.
  */
-
 @RestController
 @RequestMapping("/api/journeys")
 public class JourneyController {

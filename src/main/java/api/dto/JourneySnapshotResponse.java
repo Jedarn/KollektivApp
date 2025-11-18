@@ -9,6 +9,9 @@ import core.dto.SeatAvailabilityDto;
 
 import java.time.LocalDateTime;
 
+/**
+Representasjon av reisesnapshot med setekapasitet for API-respons.
+ */
 public record JourneySnapshotResponse(
         String tripId,
         Journey journey,
