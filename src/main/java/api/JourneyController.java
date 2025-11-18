@@ -1,6 +1,5 @@
-package app.api;
+package api;
 
-import app.api.dto.JourneySnapshotResponse;
 import core.domain.FilterSettings;
 import core.domain.JourneySnapshot;
 import core.domain.SeatAvailability;
@@ -12,6 +11,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import api.dto.JourneySnapshotResponse;
 
 import java.time.LocalDateTime;
 import java.util.List;

@@ -1,4 +1,4 @@
-package app.api.dto;
+package api.dto;
 
 /**
 Responsmodell for et reisesnapshot, inkludert setekapasitet og tidspunkt hentet.

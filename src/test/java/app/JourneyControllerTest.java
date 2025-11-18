@@ -1,12 +1,5 @@
 package app;
 
-/**
- Enhetstest for JourneyController som sjekker at sanntidsdata, snapshots og
- setekapasitet blir koblet riktig sammen gjennom use case-laget.
- */
-
-import app.api.JourneyController;
-import app.api.dto.JourneySnapshotResponse;
 import core.domain.Departure;
 import core.domain.Journey;
 import core.domain.Leg;
@@ -19,6 +12,9 @@ import core.port.out.SeatAvailabilityPort;
 import core.usecases.JourneyService;
 import infrastructure.db.InMemoryJourneyRepository;
 import org.junit.jupiter.api.Test;
+
+import api.JourneyController;
+import api.dto.JourneySnapshotResponse;
 import shared.Mode;
 
 import java.time.LocalDateTime;

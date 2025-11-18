@@ -1,4 +1,4 @@
-package app.api;
+package api;
 
 /**
 REST-endepunkt for henting av varsler fra mocken.
