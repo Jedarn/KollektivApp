@@ -53,4 +53,3 @@ public class H2DepartureRepository implements DepartureRepository {
         return result;
     }
 }
-
