@@ -5,8 +5,8 @@ package app;
  setekapasitet blir koblet riktig sammen gjennom use case-laget.
  */
 
-import app.api.JourneyController;
-import app.api.dto.JourneySnapshotResponse;
+import api.JourneyController;
+import api.dto.JourneySnapshotResponse;
 import core.domain.Departure;
 import core.domain.Journey;
 import core.domain.Leg;

@@ -1,6 +1,6 @@
-package app.api;
+package api;
 
-import app.api.dto.JourneySnapshotResponse;
+import api.dto.JourneySnapshotResponse;
 import core.domain.FilterSettings;
 import core.domain.JourneySnapshot;
 import core.domain.SeatAvailability;
@@ -19,7 +19,6 @@ import java.util.List;
 /**
 REST endepunkter for reisesøk og henting av snapshots med setekapasitet.
  */
-
 @RestController
 @RequestMapping("/api/journeys")
 public class JourneyController {
