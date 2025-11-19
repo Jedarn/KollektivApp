@@ -52,5 +52,9 @@ public class StopService {
             )
             .toList();
 }
+    public List<Departure> getDeparturesForStop(String stopId) {
+    return departureRepository.findByStopId(stopId);
+}
+
 
 }
