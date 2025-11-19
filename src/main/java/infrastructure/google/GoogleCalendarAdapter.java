@@ -18,7 +18,8 @@ import java.util.List;
 
 public class GoogleCalendarAdapter implements CalendarSyncPort {
 
-    private final Calendar calendarService;
+    private final Calendar calendarService; 
+    // Google Calendar API-klient
 
     public GoogleCalendarAdapter(Calendar calendarService) {
         this.calendarService = calendarService;
@@ -33,30 +34,29 @@ public class GoogleCalendarAdapter implements CalendarSyncPort {
     ) {
         try {
             Event event = new Event()
-                .setSummary(summary)
-                .setDescription(description);
+                .setSummary(summary)        // Setter tittel
+                .setDescription(description); // Setter beskrivelse
 
-                DateTime startDate = toGoogleDateTime(start);
-                DateTime endDate = toGoogleDateTime(end);
+            DateTime startDate = toGoogleDateTime(start); // Konverter start
+            DateTime endDate = toGoogleDateTime(end);     // Konverter slutt
 
+            EventDateTime startEvent = new EventDateTime()
+                .setDateTime(startDate)
+                .setTimeZone(ZoneId.systemDefault().toString()); // Tidssone
 
-                EventDateTime startEvent = new EventDateTime()
-                    .setDateTime(startDate)
-                    .setTimeZone(ZoneId.systemDefault().toString());
+            EventDateTime endEvent = new EventDateTime()
+                .setDateTime(endDate)
+                .setTimeZone(ZoneId.systemDefault().toString());
 
-                EventDateTime endEvent = new EventDateTime()
-                    .setDateTime(endDate)
-                    .setTimeZone(ZoneId.systemDefault().toString());
+            event.setStart(startEvent);
+            event.setEnd(endEvent);
 
-                event.setStart(startEvent);
-                event.setEnd(endEvent);
-
-                Event createdEvent = calendarService
+            Event createdEvent = calendarService
                 .events()
-                .insert("primary", event)
+                .insert("primary", event) // Lager event i Google Calendar
                 .execute();
 
-                return new CalendarLink(createdEvent.getId());
+            return new CalendarLink(createdEvent.getId()); // Returnerer ekstern ID
 
         } catch (IOException e) {
             throw new RuntimeException("kunne ikke opprette kalenderhendelse", e);
@@ -68,7 +68,7 @@ public class GoogleCalendarAdapter implements CalendarSyncPort {
         System.out.println("Deleting event with ID: " + externalId);
         try {
             Calendar.Events.Delete request = calendarService.events().delete("primary", externalId);
-            request.execute();
+            request.execute(); // Sletter event
             System.out.println("Event deleted successfully: " + externalId);
             return true;
         } catch (IOException e) {
@@ -81,19 +81,20 @@ public class GoogleCalendarAdapter implements CalendarSyncPort {
     public List<CalendarEventInfo> listEvents() {
         try {
             var events = calendarService.events()
-            .list("primary")
-            .setOrderBy("startTime")
-            .setSingleEvents(true)
-            .execute();
+                .list("primary")           // Henter fra primær-kalenderen
+                .setOrderBy("startTime")   // Sorterer
+                .setSingleEvents(true)     // Flatterer recurring events
+                .execute();
 
             List<CalendarEventInfo> list = new java.util.ArrayList<>();
 
-            if (events.getItems() == null ) return list;
+            if (events.getItems() == null) return list;
 
             for (var e : events.getItems()) {
                 LocalDateTime start = null;
                 LocalDateTime end = null;
 
+                // Konverter starttid
                 if (e.getStart() != null && e.getStart().getDateTime() != null) {
                     start = LocalDateTime.ofInstant(
                         Instant.ofEpochMilli(e.getStart().getDateTime().getValue()),
@@ -101,6 +102,7 @@ public class GoogleCalendarAdapter implements CalendarSyncPort {
                     );
                 }
 
+                // Konverter sluttid
                 if (e.getEnd() != null && e.getEnd().getDateTime() != null) {
                     end = LocalDateTime.ofInstant(
                         Instant.ofEpochMilli(e.getEnd().getDateTime().getValue()),
@@ -108,20 +110,21 @@ public class GoogleCalendarAdapter implements CalendarSyncPort {
                     );
                 }
 
+                // Legg til event-info i lista
                 list.add(new CalendarEventInfo(e.getId(), e.getSummary(), start, end));
             }
             return list;
+
         } catch (IOException ex) {
             System.err.println("Error listing calendar events: " + ex.getMessage());
-            return List.of();
+            return List.of(); // Tom liste ved feil
         }
     }
 
     private DateTime toGoogleDateTime(LocalDateTime ldt) {
         return new DateTime(
             java.util.Date
-            .from(ldt.atZone(ZoneId.systemDefault()).toInstant())
+                .from(ldt.atZone(ZoneId.systemDefault()).toInstant()) // Konverter til DateTime
         );
     }
-    
 }

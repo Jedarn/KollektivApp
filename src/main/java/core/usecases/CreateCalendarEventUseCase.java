@@ -10,7 +10,8 @@ import core.dto.CalendarEventInfo;
 
 public class CreateCalendarEventUseCase {
 
-    private final CalendarSyncPort calendarSyncPort;
+    private final CalendarSyncPort calendarSyncPort; 
+    // Port som snakker med ekstern kalender (Google)
 
     public CreateCalendarEventUseCase(CalendarSyncPort calendarSyncPort) {
         this.calendarSyncPort = calendarSyncPort;
@@ -22,13 +23,16 @@ public class CreateCalendarEventUseCase {
                                LocalDateTime end) {
 
         return calendarSyncPort.addEvent(summary, description, start, end);
+        // Oppretter event via ekstern kalender
     }
 
     public boolean deleteEvent(String externalId) {
-        return calendarSyncPort.deleteEvent(externalId);
+        return calendarSyncPort.deleteEvent(externalId); 
+        // Sletter event
     }
 
     public List<CalendarEventInfo> listEvents() {
-        return calendarSyncPort.listEvents();
+        return calendarSyncPort.listEvents(); 
+        // Henter alle kalender-events
     }
 }

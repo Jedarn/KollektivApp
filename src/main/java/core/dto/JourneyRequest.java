@@ -17,7 +17,12 @@ public class JourneyRequest {
         this.arrivalTime = arrivalTime;
     }
 
-    public String getFromStopId() { return fromStopId; }
-    public String getToStopId() { return toStopId; }
-    public LocalDateTime getArrivalTime() { return arrivalTime; }
+    public String getFromStopId() { 
+        return fromStopId; }
+        
+    public String getToStopId() { 
+        return toStopId; }
+
+    public LocalDateTime getArrivalTime() {
+         return arrivalTime; }
 }

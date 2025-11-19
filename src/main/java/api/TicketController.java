@@ -1,9 +1,7 @@
 package api;
 
 import java.util.List;
-import java.util.Map;
 
-import core.domain.Departure;
 import core.domain.Ticket;
 import core.usecases.BuyTicketUseCase;
 import core.usecases.CancelTicketUseCase;
@@ -13,14 +11,13 @@ import core.dto.TicketPurchaseRequest;
 import org.springframework.web.bind.annotation.*;
 
 
-
 @RestController
 @RequestMapping("/api/tickets")
 public class TicketController {
 
-    private final BuyTicketUseCase buyUseCase;
-    private final CancelTicketUseCase cancelUseCase;
-    private final TicketRepository ticketRepo;
+    private final BuyTicketUseCase buyUseCase;      // Use case for å kjøpe billett
+    private final CancelTicketUseCase cancelUseCase; // Use case for å kansellere billett
+    private final TicketRepository ticketRepo;       // Repo for å hente/lagre billetter
 
     public TicketController(
         BuyTicketUseCase buyUseCase,
@@ -33,29 +30,26 @@ public class TicketController {
     }
 
     @PostMapping("/buy")
-   public Ticket buy(@RequestBody TicketPurchaseRequest req) {
-
-    return buyUseCase.buyTicket(req.route, req.price, req.seatNumber);
+    public Ticket buy(@RequestBody TicketPurchaseRequest req) {
+        return buyUseCase.buyTicket(req.route, req.price, req.seatNumber);  
+        // Kaller use case for billettkjøp
     }
 
     @DeleteMapping("/{ticketId}")
     public boolean cancel(@PathVariable String ticketId) {
-        return cancelUseCase.cancel(ticketId);
+        return cancelUseCase.cancel(ticketId);  
+        // Kaller use case for avbestilling
     }
 
     @GetMapping
     public List<Ticket> list() {
-        return ticketRepo.findAll();
+        return ticketRepo.findAll();  
+        // Returnerer alle billetter
     }
 
     @GetMapping("/{ticketId}")
     public Ticket get(@PathVariable String ticketId) {
-        return ticketRepo.findById(ticketId);
+        return ticketRepo.findById(ticketId);  
+        // Henter en spesifikk billett
     }
-    
-
-    }
-    
-
-    
-
+}

@@ -14,15 +14,15 @@ import core.dto.CalendarEventInfo;
 @RequestMapping("/api/calendar")
 public class CalendarController {
 
-    private final CreateCalendarEventUseCase useCase;
+    private final CreateCalendarEventUseCase useCase; // Use case for kalender-hendelser
 
     public CalendarController(CreateCalendarEventUseCase useCase) {
-        this.useCase = useCase;
+        this.useCase = useCase; // Injiserer use case
     }
 
     @GetMapping("/test")
     public String test() {
-        return "Calendar API OK";
+        return "Calendar API OK"; // Enkel test-endpoint
     }
 
     @PostMapping("/events")
@@ -32,23 +32,26 @@ public class CalendarController {
                 req.description(),
                 req.start(),
                 req.end()
-        );
+        ); // Oppretter kalender-event i Google Calendar
     }
 
     public record CreateEventRequest(
-            String summary,
-            String description,
-            LocalDateTime start,
-            LocalDateTime end
+            String summary,       // Event-tittel
+            String description,   // Event-beskrivelse
+            LocalDateTime start,  // Starttid
+            LocalDateTime end     // Sluttid
     ) {}
 
     @DeleteMapping("/events/{externalId}")
     public boolean deleteEvent(@PathVariable String externalId) {
-        return useCase.deleteEvent(externalId.trim());
+        return useCase.deleteEvent(externalId.trim()); 
+        // Sletter event via ekstern kalender-ID
     }
 
     @GetMapping("/events")
     public List<CalendarEventInfo> listEvents() {
-        return useCase.listEvents();
+        return useCase.listEvents(); 
+        // Henter liste over alle kalender-events
     }
 }
+

@@ -7,16 +7,16 @@ import java.util.List;
 
 public interface CalendarSyncPort {
 
-
     CalendarLink addEvent(
-        String summary,
-        String description,
-        LocalDateTime start,
-        LocalDateTime end
-    );
+        String summary,        // Tittel på event
+        String description,    // Beskrivelse
+        LocalDateTime start,   // Starttid
+        LocalDateTime end      // Sluttid
+    ); // Oppretter event i ekstern kalender
 
-    boolean deleteEvent(String externalId);
+    boolean deleteEvent(String externalId); 
+    // Sletter event basert på ekstern Google-ID
 
-    List<CalendarEventInfo> listEvents();
-    
+    List<CalendarEventInfo> listEvents(); 
+    // Henter alle events fra ekstern kalender
 }

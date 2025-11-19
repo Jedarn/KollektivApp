@@ -38,7 +38,7 @@ class JourneyControllerTest {
         List<JourneySnapshotResponse> responses = controller.getJourneys("STOP:A", "STOP:B", arrival);
 
         assertEquals(1, responses.size());
-        JourneySnapshotResponse response = responses.getFirst();
+        JourneySnapshotResponse response = responses.get(0);
         assertEquals("TRIP-TEST", response.tripId());
         assertNotNull(response.seatAvailability());
         assertEquals(45, response.journey().getTotalDurationMinutes());

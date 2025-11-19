@@ -1,211 +1,195 @@
 package app;
+
+import api.AlertController;
+import api.CalendarController;
+import api.TicketController;
+
+import app.providers.MockAlertProvider;
+
 import core.domain.*;
-import core.dto.JourneyRequest;
-import core.dto.SeatAvailabilityDto;
-import core.port.StopRepository;
+import core.dto.TicketPurchaseRequest;
+import core.dto.CalendarEventInfo;
+import core.port.out.CalendarSyncPort;
+import core.port.out.TicketRepository;
+import core.port.out.SeatAvailabilityPort;
 import core.port.out.JourneyRealtimePort;
 import core.port.out.JourneyRepository;
-import core.port.out.SeatAvailabilityPort;
+import core.dto.JourneyRequest;
+
 import core.usecases.*;
-import infrastructure.db.InMemoryJourneyRepository;
-import infrastructure.realtime.MockJourneyRealtimeAdapter;
+
+import infrastructure.db.*;
+
+import org.junit.jupiter.api.Test;
+
 import shared.Mode;
 
-import java.time.Duration;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Oppdatert fullintegrasjonstest som dekker:
+ * - H2 database (stops + departures)
+ * - StopSearch
+ * - DeparturesService
+ * - Seat availability
+ * - Journey real-time pipeline
+ * - Ticket system (buy, get, cancel)
+ * - Calendar events (via NoOp adapter om Google ikke finnes)
+ * - Alerts (MockAlertProvider)
+ */
 public class AppIntegrationTest {
 
-    public static void main(String[] args) {
+    @Test
+    void fullSystemIntegration() {
 
-        System.out.println("=== COLLECTIVE TRANSPORT APP INTEGRATION TEST ===");
+        // -------------------------------------------------------------
+        // 1) INIT H2 DATABASE
+        // -------------------------------------------------------------
+        H2DatabaseInitializer.init();
 
-        // Stops
-        Stop stopA = new Stop("1", "Campus A", "North Zone");
-        Stop stopB = new Stop("2", "Campus B", "Central Zone");
-        Stop stopC = new Stop("3", "Downtown", "City Center");
+        H2StopRepository stopRepo = new H2StopRepository();
+        H2DepartureRepository departureRepo = new H2DepartureRepository();
 
-        StopRepository stopRepo = new StopRepository() {
-                private final List<Stop> stops = List.of(stopA, stopB, stopC);
-                public Optional<Stop> findById(String id) {return stops.stream().filter(s -> s.getId().equals(id)).findFirst();}
-                public List<Stop> findAll() {return stops; }
-        };
+        List<Stop> allStops = stopRepo.findAll();
+        assertFalse(allStops.isEmpty(), "Stops should be loaded from H2");
 
-        System.out.println("\n--- Stops ---");
-        stopRepo.findAll().forEach(s -> System.out.printf("%s (%s)%n", s.getName(), s.getLocation()));
-
+        // Search service
         StopSearchService stopSearch = new StopSearchService(stopRepo);
-        List<Stop> found = stopSearch.searchStopsByName("Camp");
-        System.out.println("\n--- Stop Search Results for 'Camp' ---");
-        found.forEach(s -> System.out.println("Found: " + s.getName()));
+        List<Stop> osloS = stopSearch.searchStopsByName("oslo");
+        assertFalse(osloS.isEmpty(), "Should find Oslo S");
 
-        // Departures
-        List<Departure> allDepartures = List.of(
-                new Departure(Mode.BUS, "TRIP:31", "31", "Campus B",
-                        LocalDateTime.of(2025, 10, 25, 8, 30), 2),
-                new Departure(Mode.METRO, "TRIP:M2", "M2", "Downtown",
-                        LocalDateTime.of(2025, 10, 25, 9, 0), 0),
-                new Departure(Mode.TRAM, "TRIP:T1", "T1", "Old Town",
-                        LocalDateTime.of(2025, 10, 25, 9, 15), 5)
-        );
+        Stop osloStop = osloS.get(0);
 
-        System.out.println("\n--- All Departures ---");
-        allDepartures.forEach(d ->
-                System.out.println(d.getMode() + " line " + d.getLine() + " → " + d.getDestination()));
+        // -------------------------------------------------------------
+        // 2) DEPARTURES
+        // -------------------------------------------------------------
+        List<Departure> departures = departureRepo.findByStopId(osloStop.getId());
+        assertFalse(departures.isEmpty(), "OSLO-S should have departures");
 
-        
-        
-        DeparturesService departuresService = new DeparturesService();
-        List<Departure> upcoming = departuresService.getUpcomingDepartures(allDepartures, LocalDateTime.of(2025, 10, 25, 8, 30));
+        DeparturesService depService = new DeparturesService();
+        LocalDateTime now = LocalDateTime.now();
+        List<Departure> upcoming = depService.getUpcomingDepartures(departures, now);
 
-        System.out.println("\n--- Upcoming Departures (sorted, delay included) ---");
-        upcoming.forEach(d -> {
-                LocalDateTime actual = d.getPlannedTime().plusMinutes(d.getDelayMinutes());
-                System.out.printf("%s line %s to %s at %s (delay %d min)%n",
-                        d.getMode(), d.getLine(), d.getDestination(), actual, d.getDelayMinutes());
-        });
+        assertFalse(upcoming.isEmpty(), "There must be upcoming departures");
 
-
-        SeatAvailabilityPort seatPort = tripId -> switch (tripId) {
-                case "TRIP:31" -> Optional.of(new SeatAvailability(tripId, 40, 25));
-                case "TRIP:M2" -> Optional.of(new SeatAvailability(tripId, 60, 50));
-                default -> Optional.empty();
-        };
+        // -------------------------------------------------------------
+        // 3) SEAT AVAILABILITY
+        // -------------------------------------------------------------
+        SeatAvailabilityPort seatPort = tripId ->
+                Optional.of(new SeatAvailability(tripId, 50, 10));
 
         GetSeatAvailabilityUseCase seatUseCase = new GetSeatAvailabilityUseCase(seatPort);
 
-        System.out.println("\n--- Seat Availability ---");
-        for (String tripId : List.of("TRIP:31", "TRIP:M2")) {
-                Optional<SeatAvailabilityDto> info = seatUseCase.execute(tripId);
-                info.ifPresentOrElse(
-                        s -> System.out.printf("%s -> %d/%d occupied (%.0f full)%n", s.tripId(), s.occupied(), s.capacity(), s.loadFactor() * 100), () -> System.out.println(tripId + " -> no data available")
-                );
-        }
+        var seatInfo = seatUseCase.execute(departures.get(0).getTripId());
+        assertTrue(seatInfo.isPresent());
 
-        //  FilterService demonstration
-        FilterSettings allAllowed = FilterSettings.allOn();
-        FilterSettings busOnly = allAllowed.withAllowed(EnumSet.of(Mode.BUS));
+        // -------------------------------------------------------------
+        // 4) JOURNEY SERVICE
+        // -------------------------------------------------------------
+        JourneyRealtimePort realtimePort = req -> List.of(
+                demoJourney(osloStop)
+        );
 
-        List<Departure> filteredDeps = FilterService.filterDepartures(allDepartures, busOnly);
+        JourneyRepository journeyRepo = new InMemoryJourneyRepository();
+        JourneyService journeyService = new JourneyService(realtimePort, seatPort, journeyRepo);
 
-        System.out.println("\n--- Filtered Departures (BUS only) ---");
-        filteredDeps.forEach(d ->
-                System.out.println(d.getMode() + " line " + d.getLine()));
+        JourneyRequest jr = new JourneyRequest(
+                osloStop.getId(),
+                "STOP:CAMPUS",
+                now.plusMinutes(20)
+        );
+
+        List<Journey> journeys = journeyService.findJourneys(jr, FilterSettings.allOn());
+        assertFalse(journeys.isEmpty(), "Journeys should be returned");
+
+        // -------------------------------------------------------------
+        // 5) TICKET SYSTEM
+        // -------------------------------------------------------------
+        TicketRepository ticketRepo = new InMemoryTicketRepository();
+
+        // NoOp calendar used if Google is missing
+        CalendarSyncPort calendarPort = new CalendarSyncPort() {
+            @Override
+            public CalendarLink addEvent(String s, String d, LocalDateTime st, LocalDateTime e) {
+                return new CalendarLink("CAL-TEST");
+            }
+            @Override
+            public boolean deleteEvent(String id) { return true; }
+            @Override
+            public List<CalendarEventInfo> listEvents() { return List.of(); }
+        };
+
+        BuyTicketUseCase buyUC = new BuyTicketUseCase(ticketRepo, calendarPort);
+        CancelTicketUseCase cancelUC = new CancelTicketUseCase(ticketRepo);
+
+        TicketController ticketController = new TicketController(buyUC, cancelUC, ticketRepo);
+
+        TicketPurchaseRequest req = new TicketPurchaseRequest();
+        req.route = "Oslo S → Campus";
+        req.price = 50.0f;
+        req.seatNumber = 7;
+
+        Ticket t = ticketController.buy(req);
+        assertNotNull(t.getId());
+
+        Ticket fetched = ticketController.get(t.getId());
+        assertEquals(t.getId(), fetched.getId());
+
+        assertEquals(1, ticketController.list().size());
+        assertTrue(ticketController.cancel(t.getId()));
+        assertEquals(0, ticketController.list().size());
+
+        // -------------------------------------------------------------
+        // 6) CALENDAR CONTROLLER
+        // -------------------------------------------------------------
+        CalendarController calendarController = new CalendarController(
+                new CreateCalendarEventUseCase(calendarPort)
+        );
+
+        var created = calendarController.createEvent(
+                new CalendarController.CreateEventRequest(
+                        "Test event", "Demo", now, now.plusHours(1)
+                )
+        );
+
+        assertEquals("CAL-TEST", created.getExternalId());
+
+        // -------------------------------------------------------------
+        // 7) ALERT SYSTEM
+        // -------------------------------------------------------------
+        MockAlertProvider mockAlerts = new MockAlertProvider();
+        AlertController alertController = new AlertController(mockAlerts);
+
+        List<Alert> alerts = alertController.getAlerts();
+        assertFalse(alerts.isEmpty(), "Mock alerts should return at least one alert");
+
+        // -------------------------------------------------------------
+        // Done
+        // -------------------------------------------------------------
+        System.out.println("FULL INTEGRATION TEST PASSED ✔");
+    }
+
+    private Journey demoJourney(Stop from) {
+        Stop to = new Stop("STOP:CAMPUS", "Campus", "University");
 
         List<Leg> legs = List.of(
-                new Leg(Mode.BUS, stopA.getName(), stopB.getName(), 10),
-                new Leg(Mode.METRO, stopB.getName(), stopC.getName(), 15)
+                new Leg(Mode.BUS, from.getName(), "Nydalen", 10),
+                new Leg(Mode.METRO, "Nydalen", "Campus", 10)
         );
 
-        itinerary trip = new itinerary(
-                "1", stopA.getId(), stopC.getId(),
-                LocalDateTime.of(2025, 10, 25, 8, 30),
-                LocalDateTime.of(2025, 10, 25, 9, 45),
-                Duration.ofMinutes(75),
-                legs,
-                3900,
-                List.of(Mode.BUS, Mode.METRO)
+        Departure dep = new Departure(
+                Mode.BUS,
+                "TRIP:TEST",
+                "31",
+                "Campus",
+                LocalDateTime.now().plusMinutes(5),
+                0
         );
 
-        System.out.println("\n--- Itinerary ---");
-        System.out.println("From: " + trip.getFromStopId() + " → To: " + trip.getToStopId());
-        System.out.println("Departs: " + trip.getDepartureTime());
-        System.out.println("Arrives: " + trip.getArrivalTime());
-        System.out.println("Duration: " + trip.getTotalDuration().toMinutes() + " min");
-        System.out.println("Price: " + (trip.getTotalPriceInCents() / 100.0) + " NOK");
-        System.out.println("Modes: " + trip.getPrimaryModes());
-
-        //  AlertService
-
-        System.out.println("\n--- AlertService Demo ---");
-
-        Alert alert1 = new Alert(
-            "1", 
-        AlertCategory.DELAY,
-         AlertSeverity.MEDIUM,
-         "Bus 31 delayed due to traffic",
-          LocalDateTime.of(2025, 10, 25, 8, 15),
-          List.of(Mode.BUS),
-          "31",
-          "2",
-          "Oslo"
-       );
-       Alert alert2 = new Alert(
-                "2",
-                AlertCategory.CANCELLATION,
-                AlertSeverity.HIGH,
-                "Metro line M2 closed for maintenance",
-                LocalDateTime.of(2025, 10, 25, 8, 45),
-                List.of(Mode.METRO),
-                "M2",
-                "3",
-                "Oslo"
-       );
-        List<Alert> alerts = List.of(alert1, alert2);
-
-       AlertSubscription sub = new AlertSubscription(
-                EnumSet.of(Mode.BUS),          // modes user wants alerts for
-                List.of("31"),                 // lines user follows
-                List.of("2")                   // stops user follows
-        );
-
-         AlertService alertService = new AlertService();
-        List<Alert> filteredAlerts =
-                alertService.filterAlertsForUser(alerts, sub, busOnly.getAllowedModes());
-
-        System.out.println("Total alerts: " + alerts.size());
-        System.out.println("Filtered alerts: " + filteredAlerts.size());
-        for (Alert a : filteredAlerts) {
-            System.out.println("Alert ID " + a.getId() + " (" + a.getCategory() + ", " + a.getSeverity() + "): "
-                    + a.getMessage());
-        }
-
-        // JourneyService
-        JourneyRequest request = new JourneyRequest("1", "3",
-                LocalDateTime.of(2025, 10, 25, 9, 45));
-
-        JourneyRealtimePort realtimePort = new MockJourneyRealtimeAdapter();
-        JourneyRepository journeyRepository = new InMemoryJourneyRepository();
-        JourneyService journeyService = new JourneyService(realtimePort, seatPort, journeyRepository);
-        List<Journey> foundJourneys = journeyService.findJourneys(request, allAllowed);
-        var cachedSnapshots = journeyService.getCachedSnapshots(request);
-
-        System.out.println("\n--- JourneyService Demo ---");
-        System.out.println("Total mock journeys: " + foundJourneys.size());
-        for (Journey j : foundJourneys) {
-            System.out.println(j);
-        }
-        System.out.println("Lagrede kapasitetstall:");
-        cachedSnapshots.forEach(snapshot -> {
-            var seatInfo = snapshot.seatAvailability()
-                    .map(sa -> sa.getAvailable() + "/" + sa.getCapacity() + " ledige")
-                    .orElse("ingen data");
-            System.out.printf("%s -> %s%n", snapshot.tripId(), seatInfo);
-        });
-
-        // Favorite
-        Favorite fav1 = new Favorite("Morning Route to Campus");
-        System.out.println("\n--- Favorite Demo ---");
-        System.out.println("Created favorite: " + fav1.getName());
-        fav1.setName("Morning BUS 31 Route");
-        System.out.println("Updated favorite: " + fav1.getName());
-
-        // Student profile
-        System.out.println("\n--- Student Profile Demo ---");
-        Studentprofile student = new Studentprofile("OsloMet", "ST123456", true);
-        System.out.println("Institution: " + student.getInstitution());
-        System.out.println("Student ID: " + student.getStudentId());
-        System.out.println("Has discount: " + student.isHasDiscount());
-
-        double basePrice = trip.getTotalPriceInCents() / 100.0;
-        if (student.isHasDiscount()) {
-            double discounted = basePrice * 0.8;
-            System.out.println("Discounted journey price: " + discounted + " NOK");
-        } else {
-            System.out.println("No discount applied. Price: " + basePrice + " NOK");
-        }
-
-        System.out.println("\n=== TEST COMPLETED SUCCESSFULLY ===");
+        return new Journey(legs, dep, from, to, 20, 40.0f);
     }
 }

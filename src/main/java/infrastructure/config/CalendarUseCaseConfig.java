@@ -13,17 +13,18 @@ public class CalendarUseCaseConfig {
 
     @Bean
     public CreateCalendarEventUseCase createCalendarEventUseCase(CalendarSyncPort port) {
-        return new CreateCalendarEventUseCase(port);
+        return new CreateCalendarEventUseCase(port); // Oppretter use case bean
     }
 
     @Bean
     public CalendarSyncPort calendarSyncPort() {
-        // Avoid invoking the interactive OAuth flow unless client_secret.json exists
+        // Sjekker om client_secret.json finnes før Google Calendar startes
         var loader = Thread.currentThread().getContextClassLoader();
         var secretStream = loader.getResourceAsStream("google/client_secret.json");
+
         if (secretStream == null) {
             System.err.println("No google/client_secret.json found; using NoOp Calendar adapter.");
-            return new CalendarSyncPort() {
+            return new CalendarSyncPort() { // No-op fallback adapter
                 @Override
                 public core.domain.CalendarLink addEvent(String summary, String description, java.time.LocalDateTime start, java.time.LocalDateTime end) {
                     System.err.println("NoOpCalendar: addEvent called but Google Calendar not configured.");
@@ -35,19 +36,20 @@ public class CalendarUseCaseConfig {
                     System.err.println("NoOpCalendar: deleteEvent called but Google Calendar not configured.");
                     return false;
                 }
+
                 @Override
                 public java.util.List<core.dto.CalendarEventInfo> listEvents() {
-                    return java.util.List.of();
+                    return java.util.List.of(); // Tom liste
                 }
             };
         }
 
         try {
-            Calendar calendar = GoogleCalendarConfig.getCalendarService();
-            return new GoogleCalendarAdapter(calendar);
+            Calendar calendar = GoogleCalendarConfig.getCalendarService(); // Initialiserer Google Calendar-klient
+            return new GoogleCalendarAdapter(calendar); // Ekte Google Calendar adapter
         } catch (Exception e) {
             System.err.println("Google Calendar initialization failed; using NoOp adapter: " + e.getMessage());
-            return new CalendarSyncPort() {
+            return new CalendarSyncPort() { // Fallback ved feil
                 @Override
                 public core.domain.CalendarLink addEvent(String summary, String description, java.time.LocalDateTime start, java.time.LocalDateTime end) {
                     System.err.println("NoOpCalendar: addEvent called but Google Calendar not configured.");
@@ -59,6 +61,7 @@ public class CalendarUseCaseConfig {
                     System.err.println("NoOpCalendar: deleteEvent called but Google Calendar not configured.");
                     return false;
                 }
+
                 @Override
                 public java.util.List<core.dto.CalendarEventInfo> listEvents() {
                     return java.util.List.of();
