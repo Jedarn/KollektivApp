@@ -16,7 +16,7 @@ import core.usecases.DeparturesService;
 import core.usecases.JourneyService;
 import core.usecases.StopSearchService;
 import core.usecases.StopService;
-import infrastructure.db.InMemoryJourneyRepository;
+import infrastructure.db.H2JourneyRepository;
 import infrastructure.db.H2DepartureRepository;
 import infrastructure.db.MockStopRepository;
 import infrastructure.db.SeatAvailabilityMockAdapter;
@@ -25,7 +25,6 @@ import core.port.out.CalendarSyncPort;
 import core.usecases.CancelTicketUseCase;
 import core.usecases.BuyTicketUseCase;
 import infrastructure.db.InMemoryTicketRepository;
-
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -56,7 +55,7 @@ public class AppConfig {
 
     @Bean
     public StopService stopService(StopRepository stopRepository,
-                                  DepartureRepository departureRepository) {
+            DepartureRepository departureRepository) {
         return new StopService(stopRepository, departureRepository);
     }
 
@@ -87,13 +86,13 @@ public class AppConfig {
 
     @Bean
     public JourneyRepository journeyRepository() {
-        return new InMemoryJourneyRepository();
+        return new H2JourneyRepository();
     }
 
     @Bean
     public JourneyService journeyService(JourneyRealtimePort journeyRealtimePort,
-                                         SeatAvailabilityPort seatAvailabilityPort,
-                                         JourneyRepository journeyRepository) {
+            SeatAvailabilityPort seatAvailabilityPort,
+            JourneyRepository journeyRepository) {
         return new JourneyService(journeyRealtimePort, seatAvailabilityPort, journeyRepository);
     }
 
@@ -102,15 +101,14 @@ public class AppConfig {
         return new InMemoryTicketRepository();
     }
 
-  @Bean
-public BuyTicketUseCase buyTicketUseCase() {
-    return new BuyTicketUseCase(ticketRepository(), calendarSyncPort);
-}
+    @Bean
+    public BuyTicketUseCase buyTicketUseCase() {
+        return new BuyTicketUseCase(ticketRepository(), calendarSyncPort);
+    }
 
-@Bean
-public CancelTicketUseCase cancelTicketUseCase() {
-    return new CancelTicketUseCase(ticketRepository());
-}
-
+    @Bean
+    public CancelTicketUseCase cancelTicketUseCase() {
+        return new CancelTicketUseCase(ticketRepository());
+    }
 
 }
