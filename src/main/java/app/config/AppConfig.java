@@ -9,7 +9,7 @@ import core.usecases.DeparturesService;
 import core.usecases.JourneyService;
 import core.usecases.StopSearchService;
 import core.usecases.StopService;
-import infrastructure.db.InMemoryJourneyRepository;
+import infrastructure.db.H2JourneyRepository;
 import infrastructure.db.MockStopRepository;
 import infrastructure.db.SeatAvailabilityMockAdapter;
 import infrastructure.realtime.MockJourneyRealtimeAdapter;
@@ -56,7 +56,7 @@ public class AppConfig {
 
     @Bean
     public JourneyRepository journeyRepository() {
-        return new InMemoryJourneyRepository();
+        return new H2JourneyRepository();
     }
 
     @Bean
