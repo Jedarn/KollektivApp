@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Represents a potential journey between two stops, consisting of one or more legs.
+ Representerer en potensiell reise mellom to stopp, bestående av ett eller flere delstrekninger.
  */
 public class Journey {
     private final List<Leg> legs;
