@@ -46,9 +46,9 @@ public class AppIntegrationTest {
     @Test
     void fullSystemIntegration() {
 
-        // -------------------------------------------------------------
+        
         // 1) INIT H2 DATABASE
-        // -------------------------------------------------------------
+        
         H2DatabaseInitializer.init();
 
         H2StopRepository stopRepo = new H2StopRepository();
@@ -64,9 +64,9 @@ public class AppIntegrationTest {
 
         Stop osloStop = osloS.get(0);
 
-        // -------------------------------------------------------------
+        
         // 2) DEPARTURES
-        // -------------------------------------------------------------
+        
         List<Departure> departures = departureRepo.findByStopId(osloStop.getId());
         assertFalse(departures.isEmpty(), "OSLO-S should have departures");
 
@@ -76,9 +76,9 @@ public class AppIntegrationTest {
 
         assertFalse(upcoming.isEmpty(), "There must be upcoming departures");
 
-        // -------------------------------------------------------------
+        
         // 3) SEAT AVAILABILITY
-        // -------------------------------------------------------------
+        
         SeatAvailabilityPort seatPort = tripId ->
                 Optional.of(new SeatAvailability(tripId, 50, 10));
 
@@ -87,9 +87,9 @@ public class AppIntegrationTest {
         var seatInfo = seatUseCase.execute(departures.get(0).getTripId());
         assertTrue(seatInfo.isPresent());
 
-        // -------------------------------------------------------------
+        
         // 4) JOURNEY SERVICE
-        // -------------------------------------------------------------
+       
         JourneyRealtimePort realtimePort = req -> List.of(
                 demoJourney(osloStop)
         );
@@ -106,9 +106,9 @@ public class AppIntegrationTest {
         List<Journey> journeys = journeyService.findJourneys(jr, FilterSettings.allOn());
         assertFalse(journeys.isEmpty(), "Journeys should be returned");
 
-        // -------------------------------------------------------------
+       
         // 5) TICKET SYSTEM
-        // -------------------------------------------------------------
+       
         TicketRepository ticketRepo = new InMemoryTicketRepository();
 
         // NoOp calendar used if Google is missing
@@ -143,9 +143,9 @@ public class AppIntegrationTest {
         assertTrue(ticketController.cancel(t.getId()));
         assertEquals(0, ticketController.list().size());
 
-        // -------------------------------------------------------------
+        
         // 6) CALENDAR CONTROLLER
-        // -------------------------------------------------------------
+        
         CalendarController calendarController = new CalendarController(
                 new CreateCalendarEventUseCase(calendarPort)
         );
@@ -158,19 +158,17 @@ public class AppIntegrationTest {
 
         assertEquals("CAL-TEST", created.getExternalId());
 
-        // -------------------------------------------------------------
+        
         // 7) ALERT SYSTEM
-        // -------------------------------------------------------------
+        
         MockAlertProvider mockAlerts = new MockAlertProvider();
         AlertController alertController = new AlertController(mockAlerts);
 
         List<Alert> alerts = alertController.getAlerts();
         assertFalse(alerts.isEmpty(), "Mock alerts should return at least one alert");
 
-        // -------------------------------------------------------------
-        // Done
-        // -------------------------------------------------------------
-        System.out.println("FULL INTEGRATION TEST PASSED ✔");
+        
+        System.out.println("FULL INTEGRATION TEST PASSED ");
     }
 
     private Journey demoJourney(Stop from) {
