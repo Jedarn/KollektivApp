@@ -1,0 +1,774 @@
+{
+	"info": {
+		"_postman_id": "1aef5031-98bb-4fb4-8faa-797b30ec6847",
+		"name": "Transport App APi",
+		"description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49956749",
+		"_collection_link": "https://jedarn-105715.postman.co/workspace/Gruppe-13-Kollektiv's-Workspace~fbfe9d97-0ec7-4de6-82be-3224b6354337/collection/49956749-1aef5031-98bb-4fb4-8faa-797b30ec6847?action=share&source=collection_link&creator=49956749"
+	},
+	"item": [
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/stops/STOP:OSLO-S",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"stops",
+								"STOP:OSLO-S"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 10 Nov 2025 19:28:36 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": \"STOP:OSLO-S\",\n    \"name\": \"Oslo S\",\n    \"location\": \"Oslo sentrum\"\n}"
+				}
+			]
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/stops/search?name=Os",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"stops",
+								"search"
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "Os"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 10 Nov 2025 19:28:53 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": \"STOP:OSLO-S\",\n        \"name\": \"Oslo S\",\n        \"location\": \"Oslo sentrum\"\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/alerts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"alerts"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 10 Nov 2025 19:29:46 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": \"A1\",\n        \"category\": \"SERVICE\",\n        \"severity\": \"LOW\",\n        \"message\": \"Vedlikehold på T-banelinje 2 i helgen\",\n        \"createdAt\": \"2025-11-10T18:29:46.0655656\",\n        \"modes\": [],\n        \"line\": null,\n        \"stopId\": null,\n        \"region\": null\n    },\n    {\n        \"id\": \"A2\",\n        \"category\": \"DELAY\",\n        \"severity\": \"MEDIUM\",\n        \"message\": \"Forsinkelse på buss 31 grunnet trafikk\",\n        \"createdAt\": \"2025-11-10T19:44:46.0655656\",\n        \"modes\": [],\n        \"line\": null,\n        \"stopId\": null,\n        \"region\": null\n    },\n    {\n        \"id\": \"A3\",\n        \"category\": \"INFO\",\n        \"severity\": \"INFO\",\n        \"message\": \"Ny ruteplan trer i kraft fra mandag\",\n        \"createdAt\": \"2025-11-10T15:29:46.0655656\",\n        \"modes\": [],\n        \"line\": null,\n        \"stopId\": null,\n        \"region\": null\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/stops",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"stops"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 10 Nov 2025 19:27:49 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": \"STOP:CAMPUS\",\n        \"name\": \"Campus\",\n        \"location\": \"Oslo University\"\n    },\n    {\n        \"id\": \"STOP:NYDALEN\",\n        \"name\": \"Nydalen\",\n        \"location\": \"Oslo\"\n    },\n    {\n        \"id\": \"STOP:OSLO-S\",\n        \"name\": \"Oslo S\",\n        \"location\": \"Oslo sentrum\"\n    },\n    {\n        \"id\": \"STOP:BUSS\",\n        \"name\": \"Bussterminalen\",\n        \"location\": \"Oslo sentrum\"\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/departures/STOP:OSLO-S",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"departures",
+								"STOP:OSLO-S"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 10 Nov 2025 19:29:26 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"mode\": \"BUS\",\n        \"line\": \"31\",\n        \"destination\": \"Jernbanetorget\",\n        \"plannedTime\": \"2025-11-10T20:32:26.6453998\",\n        \"delayMinutes\": 0\n    },\n    {\n        \"mode\": \"TRAM\",\n        \"line\": \"12\",\n        \"destination\": \"Majorstuen\",\n        \"plannedTime\": \"2025-11-10T20:36:26.6453998\",\n        \"delayMinutes\": 1\n    },\n    {\n        \"mode\": \"METRO\",\n        \"line\": \"M2\",\n        \"destination\": \"Sentrum\",\n        \"plannedTime\": \"2025-11-10T20:44:26.6453998\",\n        \"delayMinutes\": 0\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "http://localhost:8080/api/journeys?from=STOP:OSLO-S&to=STOP:CAMPUS&arrival=2025-01-01T09:00:00",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/journeys?from=STOP:OSLO-S&to=STOP:CAMPUS&arrival=2025-01-01T09:00:00",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"journeys"
+					],
+					"query": [
+						{
+							"key": "from",
+							"value": "STOP:OSLO-S"
+						},
+						{
+							"key": "to",
+							"value": "STOP:CAMPUS"
+						},
+						{
+							"key": "arrival",
+							"value": "2025-01-01T09:00:00"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "http://localhost:8080/api/journeys?from=STOP:OSLO-S&to=STOP:CAMPUS&arrival=2025-01-01T09:00:00",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/journeys?from=STOP:OSLO-S&to=STOP:CAMPUS&arrival=2025-01-01T09:00:00",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"journeys"
+							],
+							"query": [
+								{
+									"key": "from",
+									"value": "STOP:OSLO-S"
+								},
+								{
+									"key": "to",
+									"value": "STOP:CAMPUS"
+								},
+								{
+									"key": "arrival",
+									"value": "2025-01-01T09:00:00"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 20 Nov 2025 14:55:22 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"tripId\": \"TRIP:31\",\n        \"journey\": {\n            \"legs\": [\n                {\n                    \"mode\": \"BUS\",\n                    \"fromStop\": \"Sentralstasjonen\",\n                    \"toStop\": \"Campus B\",\n                    \"durationMinutes\": 20\n                },\n                {\n                    \"mode\": \"BUS\",\n                    \"fromStop\": \"Campus B\",\n                    \"toStop\": \"Universitet\",\n                    \"durationMinutes\": 10\n                }\n            ],\n            \"departure\": {\n                \"mode\": \"BUS\",\n                \"tripId\": \"TRIP:31\",\n                \"line\": \"31\",\n                \"destination\": \"Universitet\",\n                \"plannedTime\": \"2025-01-01T08:20:00\",\n                \"delayMinutes\": 0\n            },\n            \"fromStop\": {\n                \"id\": \"STOP:OSLO-S\",\n                \"name\": \"Sentralstasjonen\",\n                \"location\": \"Sentrum\"\n            },\n            \"toStop\": {\n                \"id\": \"STOP:CAMPUS\",\n                \"name\": \"Universitet\",\n                \"location\": \"Campus\"\n            },\n            \"totalDurationMinutes\": 35,\n            \"totalPriceInNok\": 38\n        },\n        \"seatAvailability\": null,\n        \"fetchedAt\": \"2025-11-20T15:39:29.531923\"\n    },\n    {\n        \"tripId\": \"TRIP:M2\",\n        \"journey\": {\n            \"legs\": [\n                {\n                    \"mode\": \"BUS\",\n                    \"fromStop\": \"Sentralstasjonen\",\n                    \"toStop\": \"Metro Station\",\n                    \"durationMinutes\": 12\n                },\n                {\n                    \"mode\": \"WALK\",\n                    \"fromStop\": \"Metro Station\",\n                    \"toStop\": \"Metro Station Entrance\",\n                    \"durationMinutes\": 5\n                },\n                {\n                    \"mode\": \"METRO\",\n                    \"fromStop\": \"Metro Station Entrance\",\n                    \"toStop\": \"Universitet\",\n                    \"durationMinutes\": 15\n                }\n            ],\n            \"departure\": {\n                \"mode\": \"METRO\",\n                \"tripId\": \"TRIP:M2\",\n                \"line\": \"M2\",\n                \"destination\": \"Universitet\",\n                \"plannedTime\": \"2025-01-01T08:25:00\",\n                \"delayMinutes\": 0\n            },\n            \"fromStop\": {\n                \"id\": \"STOP:OSLO-S\",\n                \"name\": \"Sentralstasjonen\",\n                \"location\": \"Sentrum\"\n            },\n            \"toStop\": {\n                \"id\": \"STOP:CAMPUS\",\n                \"name\": \"Universitet\",\n                \"location\": \"Campus\"\n            },\n            \"totalDurationMinutes\": 45,\n            \"totalPriceInNok\": 41.5\n        },\n        \"seatAvailability\": null,\n        \"fetchedAt\": \"2025-11-20T15:39:29.531923\"\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "http://localhost:8080/api/calendar/events",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"summary\": \"Test event\",\r\n  \"description\": \"Calendar API test\",\r\n  \"start\": \"2025-11-20T12:00:00\",\r\n  \"end\": \"2025-11-20T13:00:00\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/calendar/events",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"calendar",
+						"events"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "http://localhost:8080/api/calendar/events",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"summary\": \"Test event\",\r\n  \"description\": \"Calendar API test\",\r\n  \"start\": \"2025-11-20T12:00:00\",\r\n  \"end\": \"2025-11-20T13:00:00\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/calendar/events",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"calendar",
+								"events"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 20 Nov 2025 14:55:28 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"externalId\": \"379buapertb4dom0vcovl2okb0\"\n}"
+				}
+			]
+		},
+		{
+			"name": "http://localhost:8080/api/calendar/events/qrnhb1lqsif4fkse0b7scj9i8s",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/calendar/events/qrnhb1lqsif4fkse0b7scj9i8s",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"calendar",
+						"events",
+						"qrnhb1lqsif4fkse0b7scj9i8s"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "http://localhost:8080/api/calendar/events/qrnhb1lqsif4fkse0b7scj9i8s",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/calendar/events/379buapertb4dom0vcovl2okb0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"calendar",
+								"events",
+								"379buapertb4dom0vcovl2okb0"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 20 Nov 2025 14:55:57 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "true"
+				}
+			]
+		},
+		{
+			"name": "http://localhost:8080/api/tickets/buy",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"price\": 52.5,\r\n  \"route\": \"Oslo S → Campus\",\r\n  \"seatNumber\": 14\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/tickets/buy",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"tickets",
+						"buy"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "http://localhost:8080/api/tickets/buy",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"price\": 52.5,\r\n  \"route\": \"Oslo S → Campus\",\r\n  \"seatNumber\": 14\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tickets/buy",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"tickets",
+								"buy"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 20 Nov 2025 14:56:04 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": \"c63b8443-c5c7-4fe9-aed8-3cc62b925ef2\",\n    \"price\": 52.5,\n    \"route\": \"Oslo S → Campus\",\n    \"seatNumber\": 14,\n    \"calendarEventId\": \"lpu5q36klr5s6607kq103vcqls\"\n}"
+				}
+			]
+		},
+		{
+			"name": "http://localhost:8080/api/tickets/0ad354a6-e6f8-4ac8-b229-63bc8efdc1e1",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/tickets/0ad354a6-e6f8-4ac8-b229-63bc8efdc1e1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"tickets",
+						"0ad354a6-e6f8-4ac8-b229-63bc8efdc1e1"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "http://localhost:8080/api/tickets/0ad354a6-e6f8-4ac8-b229-63bc8efdc1e1",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/tickets/c63b8443-c5c7-4fe9-aed8-3cc62b925ef2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"tickets",
+								"c63b8443-c5c7-4fe9-aed8-3cc62b925ef2"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 20 Nov 2025 14:56:19 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": \"c63b8443-c5c7-4fe9-aed8-3cc62b925ef2\",\n    \"price\": 52.5,\n    \"route\": \"Oslo S → Campus\",\n    \"seatNumber\": 14,\n    \"calendarEventId\": \"lpu5q36klr5s6607kq103vcqls\"\n}"
+				}
+			]
+		},
+		{
+			"name": "http://localhost:8080/api/tickets/0ad354a6-e6f8-4ac8-b229-63bc8efdc1e1",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/tickets/0ad354a6-e6f8-4ac8-b229-63bc8efdc1e1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"tickets",
+						"0ad354a6-e6f8-4ac8-b229-63bc8efdc1e1"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "http://localhost:8080/api/tickets/0ad354a6-e6f8-4ac8-b229-63bc8efdc1e1",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/tickets/c63b8443-c5c7-4fe9-aed8-3cc62b925ef2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"tickets",
+								"c63b8443-c5c7-4fe9-aed8-3cc62b925ef2"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 20 Nov 2025 14:56:29 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "true"
+				}
+			]
+		}
+	]
+}
